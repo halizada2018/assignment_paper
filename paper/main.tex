@@ -1,0 +1,236 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\titlefirstline}{The Effect of Train--Test Overlap on}
+\newcommand{\titlesecondline}{Persian Fake News and Stance Detection}
+\newcommand{\projecttitle}{\titlefirstline\ \titlesecondline}
+\newcommand{\studentname}{Student Name}
+\newcommand{\submissiondate}{[Submission date]}
+\newcommand{\pending}{\textemdash}
+
+\hypersetup{pdftitle={\projecttitle}, pdfauthor={\studentname}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  % Positions in PDF points, measured from the top of the assignment cover.
+  \AddToHookNext{shipout/foreground}{%
+    \setlength{\unitlength}{1bp}%
+    \put(0,-201.56){\makebox[\paperwidth]{\fontsize{20.66bp}{25bp}\selectfont
+      Afghan International Islamic University}}%
+    \put(0,-251.82){\makebox[\paperwidth]{\fontsize{17.22bp}{21bp}\selectfont
+      Department of Artificial Intelligence}}%
+    \put(0,-343){\makebox[\paperwidth]{\fontsize{24.79bp}{30bp}\selectfont
+      \titlefirstline}}%
+    \put(0,-372){\makebox[\paperwidth]{\fontsize{24.79bp}{30bp}\selectfont
+      \titlesecondline}}%
+    \put(0,-426.60){\makebox[\paperwidth]{\fontsize{14.35bp}{18bp}\selectfont
+      Submitted by}}%
+    \put(0,-469.91){\makebox[\paperwidth]{\fontsize{17.22bp}{21bp}\selectfont
+      \studentname}}%
+    \put(0,-702.78){\makebox[\paperwidth]{\fontsize{14.35bp}{18bp}\selectfont
+      Date of submission: \submissiondate}}%
+  }
+  \null
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\begin{abstract}
+Persian misinformation classifiers can encounter test examples about claims or
+articles they have already seen during training. This project will measure how
+such overlap affects two tasks: binary fake-news classification and four-class
+article-to-claim stance detection. A preliminary audit found that 379 of 400
+stance examples in one random test split shared a claim with training. A separate
+similarity scan flagged 241 labeled news records for duplicate review. The study
+will compare random and group-disjoint splits using TF--IDF with logistic
+regression, ParsBERT, a CNN--BiLSTM, and a two-model ensemble. A runnable notebook
+will demonstrate both tasks and report macro-F1, accuracy, ROC--AUC, and
+inference latency. The audit describes dataset overlap. Model performance will
+be reported after the experiments.
+\end{abstract}
+
+\section{Problem Statement and Research Questions}
+
+The proposed application domain is governance, with a focus on reviewing public
+information. The intended users are Persian-language fact-checkers and
+public-information analysts. A news classifier could help them prioritize
+records for review, and a stance classifier could help identify articles that
+agree with, disagree with, or discuss a claim. Analysts need to know how reliably
+these models work when they encounter unfamiliar material.
+
+A random row split can put several articles about one claim in both training and
+testing. It can also put substantially similar articles on opposite sides of the
+split. Prior work on fake-news evaluation shows that source cues and duplicate
+records can affect measured performance \cite{yelmen2026}. We ask two questions.
+
+\begin{enumerate}
+  \item How does predictive performance change when test claims and article
+    groups are held out from training?
+  \item Does an ensemble improve macro-F1 over the strongest individual model
+    on each task under the group-disjoint protocol?
+\end{enumerate}
+
+\section{Related Work}
+
+Samadi et al. evaluated BERT-based classifiers for Persian fake-news detection,
+including a model with a convolutional layer \cite{samadi2021}. Zarharan et al.
+introduced Persian headline-to-claim and article-to-claim stance annotations
+\cite{zarharan2019}. Farahani et al. introduced ParsBERT, a pretrained Persian
+language model \cite{farahani2020}. The present project uses these lines of work
+to define its models and tasks. Its contribution is a controlled comparison of
+split protocols on both tasks, including whether the ensemble's advantage
+persists when related examples are held out together.
+
+\section{Datasets and Initial Audit}
+
+\paragraph{Fake-news classification.}
+The Kaggle \emph{Persian Fake News Dataset} contains 3,000 labeled
+headline--body records in \texttt{train.csv}, including 1,689 labeled true and
+1,311 labeled false. The supplied \texttt{test.csv} contains 975 unlabeled
+records. Both evaluation protocols will therefore draw their held-out folds from
+the labeled file. The Kaggle listing identifies the download source
+\cite{kaggle}. The original collection and annotation procedure remain
+unverified, so results will be interpreted in terms of the supplied labels.
+
+An initial scan used character four- and five-gram TF--IDF cosine similarity on
+normalized article bodies. At a threshold of 0.85, it found 819 non-identical
+candidate pairs involving 241 labeled rows. This screen can capture shared
+templates as well as copies. Candidate pairs and conflicting labels will be
+reviewed before assigning final article groups.
+
+\paragraph{Stance detection.}
+The local \texttt{ArticleToClaim.csv} contains 1,997 article--claim pairs and
+532 distinct claims after basic normalization. The stance counts are 137
+\emph{Agree}, 206 \emph{Disagree}, 1,068 \emph{Discuss}, and 586
+\emph{Unrelated}. In an illustrative stratified 80/20 row split with random seed
+42, 379 of 400 test pairs had a normalized claim also present in training.
+The experiment will predict article stance toward a supplied claim using the
+original four labels \cite{zarharan2019}.
+
+\section{Proposed Methodology}
+
+\subsection{Preprocessing and Grouping}
+
+Apply consistent Unicode normalization, standardize Persian and Arabic forms of
+yeh and kaf, and normalize whitespace. Preserve punctuation and negation in
+model inputs. In the stance dataset, group all rows sharing a normalized claim.
+In the fake-news dataset, group exact body matches and reviewed near-duplicate
+articles. Inspect conflicting labels and generic headlines before finalizing the
+group assignments. Document any excluded rows and use the same retained records
+in both split protocols.
+
+\subsection{Models and Ensemble}
+
+For fake-news classification, the input is the headline followed by the article
+body. For stance detection, the two input fields are the claim and the body.
+Train a separate classifier for each task using its own labels. Compare the
+following models using the same split definitions within each task.
+
+\begin{itemize}
+  \item \textbf{TF--IDF with logistic regression.} Use word and character
+    n-grams as a classical baseline. Fit the vocabulary on training data only.
+  \item \textbf{ParsBERT.} Fine-tune a pretrained Persian encoder with a
+    classification head for the task-specific labels \cite{farahani2020}.
+  \item \textbf{CNN--BiLSTM.} Use a convolutional layer to capture local text
+    patterns and a bidirectional LSTM to model their sequence.
+  \item \textbf{Neural ensemble.} Average the class probabilities from ParsBERT
+    and CNN--BiLSTM with equal weights. Retain both individual results for
+    comparison.
+\end{itemize}
+
+\section{Experimental Design and Evaluation}
+
+Compare stratified five-fold cross-validation by row with stratified five-fold
+cross-validation by group. Before training, check that each fold contains the
+required classes and that every held-out group is absent from the corresponding
+training fold. Reserve a validation subset within each training fold for model
+selection and early stopping. Use group-disjoint validation in the grouped
+protocol. Fix and publish split assignments, seeds, input-length rules, and
+training settings. Each outer test fold is used only for evaluation.
+
+The primary metric is macro-F1 because the stance classes are imbalanced. Report
+accuracy, per-class precision and recall, confusion matrices, and ROC--AUC
+(binary AUC for fake-news classification and macro one-vs-rest AUC for stance).
+For each task and model, report the mean and standard deviation across folds,
+the change in macro-F1 between the two protocols, and the ensemble's difference
+from the strongest individual model. Measure median and 95th-percentile
+end-to-end latency for single predictions after a warm-up, and record the
+hardware used.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Planned reporting table for macro-F1. A dash indicates a pending result.}
+  \label{tab:results}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Fake-news classification}
+    & \multicolumn{2}{c}{Stance detection} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Model & Random & Grouped & Random & Grouped \\
+    \midrule
+    TF--IDF + logistic regression & \pending & \pending & \pending & \pending \\
+    ParsBERT & \pending & \pending & \pending & \pending \\
+    CNN--BiLSTM & \pending & \pending & \pending & \pending \\
+    Neural ensemble & \pending & \pending & \pending & \pending \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Prototype and Demonstration}
+
+The project will provide a runnable notebook demo. The fake-news mode will take
+a Persian headline and body. The stance mode will take a claim and article
+body. In either mode, the notebook will load saved weights and show the predicted
+class, class scores, and prediction time. The live demonstration will walk through
+one example per task and explain the random-versus-grouped evaluation results.
+It is planned for 10--12 minutes with time for questions.
+
+\section{Ethics, Privacy, and Limitations}
+
+An inaccurate classification could direct undue attention to legitimate news or
+miss misleading content. Treat outputs as review signals and keep a person
+responsible for any final judgment. Article stance describes a text's position
+toward a claim. It provides a different annotation from a factual verdict.
+Analyze errors for each class and note potential biases from the topics and
+outlets represented in the datasets. Use examples without unnecessary personal
+identifiers in the live demo and verify dataset terms before redistributing text.
+The evaluation supports claims about the tested datasets and split protocols.
+
+\section{Six-Week Project Schedule}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.79\linewidth}@{}}
+  \toprule
+  Week & Deliverable \\
+  \midrule
+  1 & Verify dataset fields and labels. Review similar article pairs and define groups. \\
+  2 & Generate and check both split protocols. Train the TF--IDF baseline. \\
+  3 & Fine-tune ParsBERT and train the CNN--BiLSTM on both tasks. \\
+  4 & Evaluate individual models and the ensemble. Analyze class-level errors. \\
+  5 & Build the notebook demo, measure latency, and prepare the results tables. \\
+  6 & Finalize the report and rehearse the live demonstration and Q\&A. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Expected Contribution}
+
+The project will produce a reproducible evaluation of Persian fake-news and
+stance classifiers under random and group-disjoint splits. It will quantify how
+sensitive the models and ensemble are to the split protocol and document which
+classes are most affected. If stronger generalization tests are needed, a later
+study could evaluate on known publishers, time periods, or topics using data
+with verified source and date metadata.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
