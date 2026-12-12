@@ -1,0 +1,373 @@
+\documentclass[conference]{IEEEtran}
+
+% ==================================================
+% PACKAGES
+% ==================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{hyperref}
+
+% ==================================================
+% DOCUMENT
+% ==================================================
+
+\begin{document}
+	
+	% ==================================================
+	% TITLE
+	% ==================================================
+	
+	\title{A Novel Hybrid Ensemble Deep Learning Framework for Persian Fake News Detection}
+	
+	% ==================================================
+	% AUTHORS
+	% ==================================================
+	
+	\author{
+		\IEEEauthorblockN{Student Name}
+		\IEEEauthorblockA{
+			Department of Artificial Intelligence\\
+			Afghan International Islamic University\\
+			Kabul, Afghanistan\\
+			email@example.com}
+	}
+	
+	\maketitle
+	
+	% ==================================================
+	% ABSTRACT
+	% ==================================================
+	
+	\begin{abstract}
+		
+		The rapid انتشار of online information has increased the challenge of identifying fake and misleading news, particularly in low-resource languages such as Persian. Although machine learning and deep learning approaches have demonstrated promising results in fake news detection, the complexity of Persian language characteristics and the limited availability of high-quality labeled datasets remain important challenges. This study proposes a novel hybrid ensemble deep learning framework for Persian fake news detection. The proposed framework combines multiple deep learning and pretrained language models to capture complementary linguistic and contextual features from Persian news articles. The outputs of the individual models are integrated using an ensemble strategy to improve the robustness and classification performance of the system. The framework will be evaluated using standard performance metrics, including accuracy, precision, recall, and F1-score. The expected outcome is a more effective and robust approach for automatically classifying Persian news as real or fake.
+		
+	\end{abstract}
+	
+	% ==================================================
+	% KEYWORDS
+	% ==================================================
+	
+	\begin{IEEEkeywords}
+		Fake News Detection, Persian Language, Deep Learning, Hybrid Model, Ensemble Learning, Natural Language Processing
+	\end{IEEEkeywords}
+	
+	% ==================================================
+	% 1. INTRODUCTION
+	% ==================================================
+	
+	\section{Introduction}
+	
+	The rapid growth of online news platforms and social media has significantly increased the amount of information available to users. While digital platforms provide fast access to news and information, they also enable the rapid انتشار and dissemination of fake and misleading content. Fake news can influence public opinion, create social confusion, and negatively affect decision-making processes.
+	
+	Automatic fake news detection has therefore become an important research area in Natural Language Processing (NLP) and artificial intelligence. Traditional machine learning approaches often depend on manually designed features and may have limitations in capturing complex linguistic patterns. Deep learning models can automatically learn meaningful representations from textual data and have shown promising performance in many text classification tasks.
+	
+	However, Persian fake news detection remains challenging because Persian is a relatively low-resource language compared with English. Challenges include limited labeled datasets, linguistic variations, text normalization issues, and the complex structure of Persian language.
+	
+	This study proposes a novel hybrid ensemble deep learning framework for Persian fake news detection. The main idea is to combine the strengths of multiple models in order to learn complementary features and improve classification performance. The proposed framework aims to automatically classify Persian news content into real and fake categories.
+	
+	The main contributions of this work are summarized as follows:
+	
+	\begin{itemize}
+		\item A hybrid deep learning framework for Persian fake news detection is proposed.
+		\item Multiple models are combined to capture complementary linguistic and contextual features.
+		\item An ensemble strategy is introduced to integrate the predictions of the individual models.
+		\item The proposed framework will be evaluated and compared with individual baseline models.
+	\end{itemize}
+	
+	% ==================================================
+	% 2. RELATED WORK
+	% ==================================================
+	
+	\section{Related Work}
+	
+	Fake news detection has received considerable attention in recent years. Different approaches have been proposed using traditional machine learning, deep learning, and transformer-based language models.
+	
+	Traditional machine learning approaches commonly use feature extraction techniques such as Bag-of-Words (BoW) and Term Frequency--Inverse Document Frequency (TF-IDF). These features are then used with classifiers such as Support Vector Machines, Logistic Regression, and Random Forest.
+	
+	Deep learning approaches have improved text classification by automatically learning hierarchical representations from text. Convolutional Neural Networks (CNNs) are effective for extracting local patterns, while Recurrent Neural Networks (RNNs), Long Short-Term Memory (LSTM), and Bidirectional LSTM models are capable of learning sequential relationships in textual data.
+	
+	More recently, transformer-based models have achieved strong results in NLP tasks. Pretrained language models can capture contextual relationships between words and are particularly useful when sufficient labeled training data is limited.
+	
+	Despite these developments, Persian fake news detection remains an underexplored research area. Existing Persian studies may be limited by dataset size, model diversity, or the use of individual models. This motivates the development of a hybrid ensemble framework that combines complementary models for improved performance.
+	
+	% ==================================================
+	% 3. PROPOSED METHODOLOGY
+	% ==================================================
+	
+	\section{Proposed Methodology}
+	
+	This section presents the proposed methodology for Persian fake news detection. The overall framework consists of several stages, including dataset preparation, text preprocessing, feature representation, individual deep learning models, and an ensemble mechanism.
+	
+	\subsection{Dataset Description}
+	
+	The proposed framework will be evaluated using a Persian fake news dataset. The dataset should contain labeled Persian news articles or textual content classified into categories such as \textit{Fake} and \textit{Real}.
+	
+	The dataset used in this study will be described using the following information:
+	
+	\begin{itemize}
+		\item Dataset name: [DATASET NAME]
+		\item Total number of samples: [NUMBER]
+		\item Number of fake news samples: [NUMBER]
+		\item Number of real news samples: [NUMBER]
+		\item Data source: [SOURCE]
+	\end{itemize}
+	
+	The dataset will be divided into training, validation, and testing sets to ensure an appropriate evaluation of the proposed framework.
+	
+	% ==================================================
+	% 3.1 DATA PREPROCESSING
+	% ==================================================
+	
+	\subsection{Persian Text Preprocessing}
+	
+	Persian text requires appropriate preprocessing before it can be used as input to deep learning models. The preprocessing stage may include the following steps:
+	
+	\begin{itemize}
+		\item Removing URLs and unnecessary links.
+		\item Removing duplicate records.
+		\item Removing unnecessary symbols and special characters.
+		\item Normalizing Persian characters.
+		\item Handling spaces and punctuation.
+		\item Tokenizing the Persian text.
+	\end{itemize}
+	
+	The preprocessing procedure is important because inconsistent character representations and noisy textual content may negatively affect model performance.
+	
+	% ==================================================
+	% 3.2 FEATURE REPRESENTATION
+	% ==================================================
+	
+	\subsection{Feature Representation}
+	
+	After preprocessing, the Persian text must be converted into a numerical representation that can be processed by machine learning or deep learning models.
+	
+	Depending on the selected models, the proposed framework may use pretrained embeddings or contextual representations generated by a transformer-based Persian language model. These representations are expected to capture semantic and contextual information from the input text.
+	
+	% ==================================================
+	% 3.3 HYBRID MODEL
+	% ==================================================
+	
+	\subsection{Hybrid Deep Learning Model}
+	
+	The proposed hybrid model combines different deep learning architectures to capture complementary characteristics of Persian text.
+	
+	For example, a CNN component can be used to identify local patterns and important phrases, while a sequential model such as BiLSTM can capture long-term contextual relationships between words.
+	
+	The general hybrid structure can be represented as:
+	
+	\begin{equation}
+		H = f_{\text{Hybrid}}(X)
+	\end{equation}
+	
+	where $X$ represents the input Persian text and $H$ represents the learned hybrid feature representation.
+	
+	The exact architecture, layers, parameters, and hyperparameters will be defined during the implementation phase.
+	
+	% ==================================================
+	% 3.4 TRANSFORMER MODEL
+	% ==================================================
+	
+	\subsection{Pretrained Transformer Model}
+	
+	A pretrained transformer-based language model may also be used as one of the components of the proposed framework. Transformer models are capable of learning contextual relationships between words and have demonstrated strong performance in various NLP tasks.
+	
+	The selected Persian or multilingual pretrained model will be fine-tuned using the Persian fake news dataset.
+	
+	The final selection of the pretrained model will depend on experimental evaluation and dataset compatibility.
+	
+	% ==================================================
+	% 3.5 ENSEMBLE FRAMEWORK
+	% ==================================================
+	
+	\subsection{Proposed Ensemble Framework}
+	
+	The main contribution of this study is the proposed ensemble framework. Instead of relying on a single model, the framework combines predictions generated by multiple individual models.
+	
+	Let the predictions from $n$ models be represented as:
+	
+	\begin{equation}
+		P_1, P_2, \ldots, P_n
+	\end{equation}
+	
+	The final prediction can be generated using an ensemble function:
+	
+	\begin{equation}
+		P_{\text{final}} =
+		f(P_1, P_2, \ldots, P_n)
+	\end{equation}
+	
+	The ensemble strategy may use soft voting, weighted voting, or another combination mechanism. The specific ensemble method will be selected based on experimental results.
+	
+	The objective of the ensemble is to improve robustness and reduce the limitations of relying on a single model.
+	
+	% ==================================================
+	% 4. EXPERIMENTAL SETUP
+	% ==================================================
+	
+	\section{Experimental Setup}
+	
+	The experiments will be conducted using Python and appropriate deep learning frameworks such as TensorFlow or PyTorch.
+	
+	The experimental configuration will include the following parameters:
+	
+	\begin{table}[H]
+		\centering
+		\caption{Experimental Configuration}
+		\begin{tabular}{ll}
+			\toprule
+			Parameter & Value \\
+			\midrule
+			Dataset Split & [TRAIN/VALIDATION/TEST] \\
+			Batch Size & [VALUE] \\
+			Learning Rate & [VALUE] \\
+			Epochs & [VALUE] \\
+			Optimizer & [VALUE] \\
+			Loss Function & [VALUE] \\
+			Maximum Sequence Length & [VALUE] \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	The dataset will be divided into training, validation, and testing subsets. The training data will be used to train the models, the validation data will be used for hyperparameter tuning, and the testing data will be reserved for final evaluation.
+	
+	% ==================================================
+	% 5. EVALUATION METRICS
+	% ==================================================
+	
+	\section{Evaluation Metrics}
+	
+	The proposed framework will be evaluated using standard classification metrics.
+	
+	\subsection{Accuracy}
+	
+	Accuracy measures the proportion of correctly classified samples:
+	
+	\begin{equation}
+		Accuracy =
+		\frac{TP + TN}{TP + TN + FP + FN}
+	\end{equation}
+	
+	where $TP$ represents true positives, $TN$ represents true negatives, $FP$ represents false positives, and $FN$ represents false negatives.
+	
+	\subsection{Precision}
+	
+	Precision measures the proportion of correctly predicted positive samples:
+	
+	\begin{equation}
+		Precision =
+		\frac{TP}{TP + FP}
+	\end{equation}
+	
+	\subsection{Recall}
+	
+	Recall measures the ability of the model to correctly identify positive samples:
+	
+	\begin{equation}
+		Recall =
+		\frac{TP}{TP + FN}
+	\end{equation}
+	
+	\subsection{F1-Score}
+	
+	The F1-score provides a balance between precision and recall:
+	
+	\begin{equation}
+		F1 =
+		2 \times
+		\frac{Precision \times Recall}
+		{Precision + Recall}
+	\end{equation}
+	
+	% ==================================================
+	% 6. RESULTS AND DISCUSSION
+	% ==================================================
+	
+	\section{Results and Discussion}
+	
+	The experimental results will compare the performance of individual models with the proposed hybrid ensemble framework.
+	
+	Table~\ref{tab:results} provides a template for reporting the experimental results.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Performance Comparison of Different Models}
+		\label{tab:results}
+		\begin{tabular}{lcccc}
+			\toprule
+			Model & Accuracy & Precision & Recall & F1-Score \\
+			\midrule
+			Baseline Model & [XX] & [XX] & [XX] & [XX] \\
+			Model 1 & [XX] & [XX] & [XX] & [XX] \\
+			Model 2 & [XX] & [XX] & [XX] & [XX] \\
+			Hybrid Model & [XX] & [XX] & [XX] & [XX] \\
+			Proposed Ensemble & [XX] & [XX] & [XX] & [XX] \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	The results will be analyzed to determine whether the proposed hybrid ensemble framework provides improved performance compared with individual models.
+	
+	The discussion should address the following questions:
+	
+	\begin{itemize}
+		\item Which model achieved the best performance?
+		\item Did the hybrid model improve performance?
+		\item Did the ensemble improve the individual models?
+		\item What are the possible reasons for the observed results?
+		\item What limitations were identified?
+	\end{itemize}
+	
+	% ==================================================
+	% 7. ETHICAL CONSIDERATIONS AND LIMITATIONS
+	% ==================================================
+	
+	\section{Ethical Considerations and Limitations}
+	
+	Fake news detection systems may introduce ethical and practical challenges. Incorrect classification may result in legitimate news being incorrectly identified as fake or misleading content being incorrectly classified as real.
+	
+	Potential sources of bias may also exist in the dataset. Therefore, dataset quality, class balance, and data sources should be carefully considered.
+	
+	The system should be treated as a decision-support tool rather than a complete replacement for human verification. Personal information should also be protected during data collection and processing.
+	
+	A major limitation of this study may be the availability of high-quality labeled Persian fake news datasets. The performance of the proposed model may also depend on the domain and distribution of the training data.
+	
+	% ==================================================
+	% 8. CONCLUSION AND FUTURE WORK
+	% ==================================================
+	
+	\section{Conclusion and Future Work}
+	
+	This paper presents a proposed novel hybrid ensemble deep learning framework for Persian fake news detection. The framework aims to combine the strengths of multiple deep learning and pretrained language models to improve the classification of Persian news content into fake and real categories.
+	
+	The proposed methodology includes Persian text preprocessing, feature representation, hybrid deep learning architectures, and an ensemble mechanism for combining model predictions. The framework will be evaluated using standard classification metrics, including accuracy, precision, recall, and F1-score.
+	
+	Future work may include evaluating the framework on larger and more diverse Persian datasets, investigating additional transformer architectures, incorporating metadata or source-based features, and improving the generalization of the model across different domains.
+	
+	% ==================================================
+	% REFERENCES
+	% ==================================================
+	
+	\begin{thebibliography}{00}
+		
+		\bibitem{russell}
+		Author, ``Title of related fake news detection research,'' Journal or Conference, Year.
+		
+		\bibitem{persian}
+		Author, ``Persian fake news detection using machine learning,'' Journal or Conference, Year.
+		
+		\bibitem{deep}
+		Author, ``Deep learning approaches for fake news detection,'' Journal or Conference, Year.
+		
+		\bibitem{transformer}
+		Author, ``Transformer-based approaches for text classification,'' Journal or Conference, Year.
+		
+	\end{thebibliography}
+	
+\end{document}
