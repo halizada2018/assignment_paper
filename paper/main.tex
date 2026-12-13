@@ -52,7 +52,7 @@ similarity scan flagged 241 labeled news records for duplicate review. The study
 will compare random and group-disjoint splits using TF--IDF with logistic
 regression, ParsBERT, a CNN--BiLSTM, and a two-model ensemble. A runnable notebook
 will demonstrate both tasks and report macro-F1, accuracy, ROC--AUC, and
-inference latency. The audit describes dataset overlap. Model performance will
+inference latency. A paired analysis will test whether models distinguish different stances toward the same held-out claim. Model performance will
 be reported after the experiments.
 \end{abstract}
 
@@ -67,26 +67,92 @@ these models work when they encounter unfamiliar material.
 
 A random row split can put several articles about one claim in both training and
 testing. It can also put substantially similar articles on opposite sides of the
-split. Prior work on fake-news evaluation shows that source cues and duplicate
-records can affect measured performance \cite{yelmen2026}. We ask two questions.
+split. These two forms of overlap motivate three research questions.
 
 \begin{enumerate}
   \item How does predictive performance change when test claims and article
     groups are held out from training?
   \item Does an ensemble improve macro-F1 over the strongest individual model
     on each task under the group-disjoint protocol?
+  \item For a held-out claim, how often does a classifier correctly label
+    both articles in a pair that expresses different stances?
 \end{enumerate}
 
 \section{Related Work}
 
-Samadi et al. evaluated BERT-based classifiers for Persian fake-news detection,
-including a model with a convolutional layer \cite{samadi2021}. Zarharan et al.
-introduced Persian headline-to-claim and article-to-claim stance annotations
-\cite{zarharan2019}. Farahani et al. introduced ParsBERT, a pretrained Persian
-language model \cite{farahani2020}. The present project uses these lines of work
-to define its models and tasks. Its contribution is a controlled comparison of
-split protocols on both tasks, including whether the ensemble's advantage
-persists when related examples are held out together.
+\subsection{Persian news classification and claim-relative stance}
+
+Samadi et al.\ studied how word and document representations support
+Persian news classification, including a convolutional layer over BERT
+representations \cite{samadi2021}. ParsBERT provides a Persian pretrained
+encoder that can be adapted to this task \cite{farahani2020}. An article's
+veracity label and its position toward a claim answer different questions.
+For example, an article may accurately report evidence against a false claim
+and therefore receive a \emph{Disagree} stance label.
+
+Zarharan et al.\ annotated Persian headlines and articles relative to claims
+\cite{zarharan2019}. Their later FarExStance resource includes explanations
+for stances expressed in news and social media \cite{farex}. We use the
+article-to-claim annotations from the earlier resource. They let us compare
+articles about the same claim, but they do not supply gold explanations for
+our predictions. Work on the Fake News Challenge also examines relations
+between texts, with a headline playing the role of the target \cite{fnc}.
+Differences in target construction and label frequencies limit comparisons
+of aggregate scores across these tasks.
+
+\subsection{Lexical features, neural encoders and ensembles}
+
+Gravanis et al.\ benchmarked linguistic cues across five corpora and found
+several classical classifiers competitive with one another \cite{gravanis}.
+Word and character TF--IDF features therefore provide a useful reference
+for testing how far lexical cues alone can take a classifier.
+FakeNET combines convolutional and recurrent layers with feature reduction
+for headline--body stance detection \cite{fakenet}. Asiri and Shoaib used
+BERT embeddings and a bidirectional LSTM for Arabic posts \cite{asiri}.
+These architectures motivate testing local patterns and sequence context
+in Persian, where their relative value must be measured separately.
+
+DRES selects representations and classifier ensembles according to the
+difficulty of each example \cite{dres}. We use a fixed probability average
+to isolate a simpler question. When claims or article families are held out,
+do the two networks still correct one another's mistakes often enough to
+improve macro-F1? Comparing the average with both networks on identical
+rows allows an ensemble loss to be observed as readily as a gain.
+
+\subsection{Overlap, label leakage and domain transfer}
+
+Lee et al.\ documented overlap between training and evaluation text in
+language modeling and showed that deduplication reduced it \cite{dedup}.
+A separate mechanism arises when a feature encodes the target itself.
+Bucos found that a statement's verdict could enter its own speaker
+credibility statistics in LIAR2 \cite{bucos}. A recurring claim need not
+reveal its label because different articles can take different positions.
+Its frequency alone cannot establish that a classifier benefits from seeing it.
+
+Dell'Oglio et al.\ observed a marked decline for fine-tuned transformers
+when testing across datasets \cite{delloglio}. Yelmen found that the
+contribution of decision thresholds to transfer losses varied with transfer
+direction \cite{yelmen2026}. Our comparison keeps each corpus and decision
+rule fixed while varying fold membership. This design tests generalization
+to held-out groups within each corpus. Transfer to a new publisher, time
+period or domain would require separate evidence.
+
+\subsection{Research gap and proposed contribution}
+
+A model can exploit regularities in one input of a paired task.
+Gururangan et al.\ illustrated this with hypothesis-only classifiers in
+natural language inference \cite{artifacts}. We adapt that diagnostic to
+Persian stance detection by training claim-only and article-only classifiers.
+We also ask a complementary question that aggregate scores cannot answer
+directly. When two articles address the same unfamiliar claim and have
+different labels, how often does a model classify both correctly?
+
+The proposed contribution is to connect this within-claim comparison with
+the change in performance between random and grouped evaluation. For news
+classification we will examine whether that change is concentrated among
+articles with confirmed copies. For stance we will examine whether a model
+can distinguish different positions even when the wording of the claim is
+held constant. The two analyses use separate labels and denominators.
 
 \section{Datasets and Initial Audit}
 
@@ -102,7 +168,7 @@ unverified, so results will be interpreted in terms of the supplied labels.
 An initial scan used character four- and five-gram TF--IDF cosine similarity on
 normalized article bodies. At a threshold of 0.85, it found 819 non-identical
 candidate pairs involving 241 labeled rows. This screen can capture shared
-templates as well as copies. Candidate pairs and conflicting labels will be
+templates as well as copies. An exact-match audit found 19 rows in nine repeated body groups, including one group with conflicting truth labels. Candidate pairs and conflicting labels will be
 reviewed before assigning final article groups.
 
 \paragraph{Stance detection.}
@@ -114,13 +180,27 @@ The local \texttt{ArticleToClaim.csv} contains 1,997 article--claim pairs and
 The experiment will predict article stance toward a supplied claim using the
 original four labels \cite{zarharan2019}.
 
+\paragraph{Feasibility of within-claim comparisons.}
+For grouping, we additionally treat zero-width non-joiners as spaces and
+collapse whitespace. Of 532 normalized claims, 437 have at least two
+different article bodies with different stance labels. Across those claims
+there are 1,705 unordered pairs of rows with distinct normalized bodies
+and different labels. Only 22 pairs across 17 claims specifically contrast
+\emph{Agree} with \emph{Disagree}. These exploratory counts precede duplicate
+review and count row pairs, which may share articles. Ten normalized stance
+bodies recur, two of them under more than one claim. One normalized
+claim--body combination has conflicting annotations. We will record the
+resolution of conflicts and recount eligible pairs before evaluation.
+
 \section{Proposed Methodology}
 
 \subsection{Preprocessing and Grouping}
 
 Apply consistent Unicode normalization, standardize Persian and Arabic forms of
 yeh and kaf, and normalize whitespace. Preserve punctuation and negation in
-model inputs. In the stance dataset, group all rows sharing a normalized claim.
+model inputs. In the stance dataset, link rows sharing a normalized claim
+or an identical normalized article body and assign each connected component
+to one grouped fold. This keeps claims linked by a repeated body together.
 In the fake-news dataset, group exact body matches and reviewed near-duplicate
 articles. Inspect conflicting labels and generic headlines before finalizing the
 group assignments. Document any excluded rows and use the same retained records
@@ -164,6 +244,42 @@ from the strongest individual model. Measure median and 95th-percentile
 end-to-end latency for single predictions after a warm-up, and record the
 hardware used.
 
+\subsection{Diagnosing the effect of overlap}
+
+For each random fold, record the fraction of test rows whose normalized claim
+or confirmed article group occurs in training. Verify that this fraction is
+zero in each grouped fold. Use the highest-probability class for all models.
+Report grouped minus random mean macro-F1 for each task and model. Within
+each protocol, subtract the best individual mean macro-F1 from the ensemble
+mean. This is a descriptive comparison across models. Fold numbers in the
+two protocols need not refer to the same test rows.
+
+For news, use the saved out-of-fold predictions to compare error rates on
+the same rows under both protocols. Separate rows whose article group
+appeared in their random training fold from those whose group did not.
+Report the size of each subset and omit rates for empty subsets. Changes
+in training composition can also affect the estimates, so the differences
+do not establish a causal effect of memorization.
+
+\subsection{Distinguishing stances toward the same claim}
+
+Fit two additional TF--IDF logistic regressions on the same stance folds,
+one using only the claim and one using only the body. Compare each with
+the two-input baseline. For the grouped protocol, form all unordered
+pairs of distinct bodies with different labels within each held-out claim.
+Count each distinct claim--body combination once after conflict review.
+For each eligible claim, divide the number of pairs for which both
+predictions are correct by its number of eligible pairs. Average these
+fractions equally across eligible claims so that claims with many articles
+do not dominate. Report the number of claims and pairs alongside the score.
+
+A deterministic claim-only model receives identical normalized input for
+both articles and therefore cannot get both labels right. Use the grouping
+key as its input to ensure this property. The body-only comparison tests
+how far article cues alone explain success. Report \emph{Agree} versus
+\emph{Disagree} pairs separately as an exploratory subset because they
+are rare. Pairs sharing an article are dependent observations.
+
 \begin{table}[htbp]
   \centering
   \small
@@ -204,19 +320,26 @@ outlets represented in the datasets. Use examples without unnecessary personal
 identifiers in the live demo and verify dataset terms before redistributing text.
 The evaluation supports claims about the tested datasets and split protocols.
 
-\section{Six-Week Project Schedule}
+\section{One-Week Project Schedule}
+
+The priority is a complete comparison of random and grouped evaluation
+for the TF--IDF baseline on both tasks. The neural comparison depends on
+the training time measured in the pilot. If either network lacks complete
+fold predictions, defer the corresponding ensemble comparison and mark
+that research question as unresolved.
 
 \begin{center}
 \begin{tabular}{@{}lp{0.79\linewidth}@{}}
   \toprule
-  Week & Deliverable \\
+  Day & Deliverable \\
   \midrule
-  1 & Verify dataset fields and labels. Review similar article pairs and define groups. \\
-  2 & Generate and check both split protocols. Train the TF--IDF baseline. \\
-  3 & Fine-tune ParsBERT and train the CNN--BiLSTM on both tasks. \\
-  4 & Evaluate individual models and the ensemble. Analyze class-level errors. \\
-  5 & Build the notebook demo, measure latency, and prepare the results tables. \\
-  6 & Finalize the report and rehearse the live demonstration and Q\&A. \\
+  1 & Verify labels, review duplicate candidates and document unresolved cases. \\
+  2 & Save and validate both split protocols. Run the TF--IDF baseline on both tasks. \\
+  3 & Run claim-only and body-only comparisons. Pilot both neural models and estimate total training time. \\
+  4 & Compute within-claim scores and inspect errors. Run neural folds as time permits. \\
+  5 & Verify prediction coverage, evaluate eligible ensembles and prepare results tables. \\
+  6 & Write the findings and limitations. Test the demo and measure prediction latency. \\
+  7 & Check the reported numbers and citations, compile the paper and rehearse the demonstration. \\
   \bottomrule
 \end{tabular}
 \end{center}
