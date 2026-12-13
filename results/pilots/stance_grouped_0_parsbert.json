@@ -1,0 +1,58 @@
+{
+  "task": "stance",
+  "model": "parsbert",
+  "protocol": "grouped",
+  "fold": 0,
+  "train": 1191,
+  "validation": 401,
+  "test": 396,
+  "best_epoch": 3,
+  "val_macro_f1": [
+    0.3736482837350603,
+    0.4785308159567528,
+    0.47909363915301406
+  ],
+  "macro_f1": 0.57348460760676,
+  "accuracy": 0.6388888888888888,
+  "roc_auc": 0.8377330397194939,
+  "seconds": 582.5,
+  "report": {
+    "agree": {
+      "precision": 0.3,
+      "recall": 0.4444444444444444,
+      "f1-score": 0.3582089552238806,
+      "support": 27.0
+    },
+    "disagree": {
+      "precision": 0.4358974358974359,
+      "recall": 0.8292682926829268,
+      "f1-score": 0.5714285714285714,
+      "support": 41.0
+    },
+    "discuss": {
+      "precision": 0.9007633587786259,
+      "recall": 0.5592417061611374,
+      "f1-score": 0.6900584795321637,
+      "support": 211.0
+    },
+    "unrelated": {
+      "precision": 0.6054421768707483,
+      "recall": 0.7606837606837606,
+      "f1-score": 0.6742424242424242,
+      "support": 117.0
+    },
+    "accuracy": 0.6388888888888888,
+    "macro avg": {
+      "precision": 0.5605257428867025,
+      "recall": 0.6484095509930674,
+      "f1-score": 0.57348460760676,
+      "support": 396.0
+    },
+    "weighted avg": {
+      "precision": 0.7244181774443497,
+      "recall": 0.6388888888888888,
+      "f1-score": 0.6504770607001675,
+      "support": 396.0
+    }
+  }
+}

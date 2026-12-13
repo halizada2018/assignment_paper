@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "folds": 5,
+  "sklearn": "1.10.0",
+  "sha256_lf": {
+    "data/processed/fake_news.csv": "23b8386265fc1bf40aec2d062696a823f4e165111fda578a7af9a13811640185",
+    "data/splits/fake_news_groups.csv": "c2bd66ec4e638544e9867624a12411f7346242a87118f8727a474ad9599d2dce",
+    "data/splits/fake_news_random.csv": "8723dcfa863d005805ff83ffea20542c863e084fede16153a4c08134f1ab29f0",
+    "data/splits/fake_news_grouped.csv": "f015e52d61ce95a1ed0fe52ce3f90edff44db99ffb28c47a79492a4be8b48a34",
+    "data/processed/stance.csv": "6d4dbc9a39358485a12c4f09a946f7a69cff39edfe401afd3ab2c78582842c01",
+    "data/splits/stance_groups.csv": "4f34a3ab10f82c1f73d1315fc5f9ab936e555ab41fe4b31fb3fc0fc0b08bfc76",
+    "data/splits/stance_random.csv": "4f64d88f49f3f283e21b8cc4f182a6d2ce3eb8dccc360ad3f69d4f9d7b4e083f",
+    "data/splits/stance_grouped.csv": "8bd329e9777b882b064090cee9dcebed2b94e5a3af1900fe2ceb6ddb9d800038"
+  }
+}

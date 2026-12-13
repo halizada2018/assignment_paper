@@ -1,0 +1,9 @@
+model,subset,claims,pairs,both_correct_mean
+body_only,all_different,436,1697,0.26920110343275483
+body_only,agree_disagree,17,22,0.0
+claim_only,all_different,436,1697,0.0
+claim_only,agree_disagree,17,22,0.0
+tfidf_balanced,all_different,436,1697,0.35410626093640124
+tfidf_balanced,agree_disagree,17,22,0.0
+tfidf_logistic,all_different,436,1697,0.24789341647139812
+tfidf_logistic,agree_disagree,17,22,0.0
