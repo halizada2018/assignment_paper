@@ -1,0 +1,9 @@
+task,model,both_correct,random_only,grouped_only,both_wrong
+fake_news,tfidf_balanced,2498,28,29,444
+fake_news,parsbert,2396,79,73,451
+fake_news,cnn_bilstm,1891,326,346,436
+fake_news,ensemble,2372,102,88,437
+stance,tfidf_balanced,1059,283,149,497
+stance,parsbert,1038,168,154,628
+stance,cnn_bilstm,441,422,381,744
+stance,ensemble,909,254,277,548

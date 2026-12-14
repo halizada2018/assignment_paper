@@ -24,7 +24,18 @@ python -m jupyterlab
 | 06 | Train CNN–BiLSTM from scratch on the same partitions |
 | 07 | Combine the two neural models' held-out probabilities |
 | 08 | Compute fold metrics and a comparison table for available predictions |
-| 09 | Demonstrate both tasks and measure baseline latency |
+| 09 | Try both Persian tasks, compare five models and inspect measured latency |
+
+## Live demonstration
+
+Open [notebook 09](notebooks/09_prediction_demo.ipynb) in the project kernel and
+run all cells. See the [presenter guide](results/demo/presenter_guide.md) or
+open the [offline replay](results/demo/replay.html) for recorded examples.
+The two lexical variants use full-data demo fits. The neural options use
+grouped fold 0. Keep the local ParsBERT base files from notebook 05.
+To recreate the weighted fits run `python notebooks/demo_models.py`.
+To repeat the checks and replace the local benchmark outputs run
+`python notebooks/benchmark_demo.py`. Published timings describe the original run.
 
 Notebooks 05 and 06 call [the fold runner](notebooks/train_folds.py) with the
 [Day 3 model definitions](notebooks/pilot_models.py). Run the notebooks in

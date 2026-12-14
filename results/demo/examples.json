@@ -1,0 +1,118 @@
+{
+  "examples": {
+    "fake_news": [
+      "افتتاح کتابخانه جدید در مرکز شهر",
+      "شهرداری اعلام کرد که کتابخانه عمومی جدید روز شنبه با دو سالن مطالعه افتتاح شد."
+    ],
+    "stance": [
+      "کتابخانه مرکزی فردا تعطیل است.",
+      "مدیر کتابخانه مرکزی خبر تعطیلی فردا را تکذیب کرد و گفت کتابخانه طبق روال عادی باز خواهد بود."
+    ]
+  },
+  "predictions": [
+    {
+      "task": "fake_news",
+      "model": "tfidf_logistic",
+      "label": "true",
+      "scores": {
+        "false": 0.3168326014160445,
+        "true": 0.6831673985839555
+      }
+    },
+    {
+      "task": "fake_news",
+      "model": "tfidf_balanced",
+      "label": "true",
+      "scores": {
+        "false": 0.35552948456494315,
+        "true": 0.6444705154350568
+      }
+    },
+    {
+      "task": "fake_news",
+      "model": "parsbert",
+      "label": "true",
+      "scores": {
+        "false": 0.32824888825416565,
+        "true": 0.6717511415481567
+      }
+    },
+    {
+      "task": "fake_news",
+      "model": "cnn_bilstm",
+      "label": "false",
+      "scores": {
+        "false": 0.6476737260818481,
+        "true": 0.35232630372047424
+      }
+    },
+    {
+      "task": "fake_news",
+      "model": "ensemble",
+      "label": "true",
+      "scores": {
+        "false": 0.4879612922668457,
+        "true": 0.5120387077331543
+      }
+    },
+    {
+      "task": "stance",
+      "model": "tfidf_logistic",
+      "label": "discuss",
+      "scores": {
+        "agree": 0.056900061049383985,
+        "disagree": 0.06211844826475142,
+        "discuss": 0.5937609819381418,
+        "unrelated": 0.28722050874772276
+      }
+    },
+    {
+      "task": "stance",
+      "model": "tfidf_balanced",
+      "label": "discuss",
+      "scores": {
+        "agree": 0.1278048756017118,
+        "disagree": 0.10498641652273066,
+        "discuss": 0.44263993426071996,
+        "unrelated": 0.32456877361483766
+      }
+    },
+    {
+      "task": "stance",
+      "model": "parsbert",
+      "label": "discuss",
+      "scores": {
+        "agree": 0.29739272594451904,
+        "disagree": 0.13727876543998718,
+        "discuss": 0.4088647663593292,
+        "unrelated": 0.15646375715732574
+      }
+    },
+    {
+      "task": "stance",
+      "model": "cnn_bilstm",
+      "label": "discuss",
+      "scores": {
+        "agree": 0.10827738791704178,
+        "disagree": 0.24243837594985962,
+        "discuss": 0.36476102471351624,
+        "unrelated": 0.2845231890678406
+      }
+    },
+    {
+      "task": "stance",
+      "model": "ensemble",
+      "label": "discuss",
+      "scores": {
+        "agree": 0.2028350532054901,
+        "disagree": 0.1898585706949234,
+        "discuss": 0.38681289553642273,
+        "unrelated": 0.22049346566200256
+      }
+    }
+  ],
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "threads": 4,
+  "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel"
+}

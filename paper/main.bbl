@@ -1,5 +1,35 @@
 \begin{thebibliography}{10}
 
+\bibitem{survey}
+Momchil Hardalov, Arnav Arora, Preslav Nakov, and Isabelle Augenstein.
+\newblock A survey on stance detection for mis- and disinformation
+  identification.
+\newblock In {\em Findings of the Association for Computational Linguistics:
+  NAACL}, pages 1259--1277, 2022.
+\newblock \url{https://aclanthology.org/2022.findings-naacl.94/}.
+
+\bibitem{fever}
+James Thorne, Andreas Vlachos, Christos Christodoulopoulos, and Arpit Mittal.
+\newblock {FEVER}: a large-scale dataset for fact extraction and
+  {VERification}.
+\newblock In {\em Proceedings of NAACL-HLT}, pages 809--819, 2018.
+\newblock \url{https://aclanthology.org/N18-1074/}.
+
+\bibitem{parsfever}
+Majid Zarharan, Mahsa Ghaderan, Amin Pourdabiri, Zahra Sayedi, Behrouz
+  Minaei-Bidgoli, Sauleh Eetemadi, and Mohammad~Taher Pilehvar.
+\newblock {ParsFEVER}: a dataset for {Farsi} fact extraction and verification.
+\newblock In {\em Proceedings of the Tenth Joint Conference on Lexical and
+  Computational Semantics}, pages 99--104, 2021.
+\newblock \url{https://aclanthology.org/2021.starsem-1.9/}.
+
+\bibitem{shu}
+Kai Shu, Deepak Mahudeswaran, Suhang Wang, Dongwon Lee, and Huan Liu.
+\newblock {FakeNewsNet}: A data repository with news content, social context,
+  and spatiotemporal information for studying fake news on social media.
+\newblock {\em Big Data}, 8(3):171--188, 2020.
+\newblock \url{https://doi.org/10.1089/big.2020.0062}.
+
 \bibitem{samadi2021}
 Mohammadreza Samadi, Maryam Mousavian, and Saeedeh Momtazi.
 \newblock Persian fake news detection: Neural representation and classification
@@ -62,6 +92,13 @@ Hanan~A. Asiri and Muhammad Shoaib.
 \newblock {\em IEEE Access}, 2025.
 \newblock \url{https://doi.org/10.1109/ACCESS.2025.3628530}.
 
+\bibitem{bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock {BERT}: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock In {\em Proceedings of NAACL-HLT}, 2019.
+\newblock \url{https://aclanthology.org/N19-1423/}.
+
 \bibitem{dres}
 Faramarz Farhangian, Leandro~A. Ensina, George D.~C. Cavalcanti, and Rafael
   M.~O. Cruz.
@@ -99,6 +136,34 @@ Ilkay Yelmen.
   An evaluation of transformer encoders.
 \newblock {\em Applied Sciences}, 16(21):11026, 2026.
 \newblock \url{https://doi.org/10.3390/app162111026}.
+
+\bibitem{sites}
+Xiang Zhou, Heba Elfardy, Christos Christodoulopoulos, Thomas Butler, and Mohit
+  Bansal.
+\newblock Hidden biases in unreliable news detection datasets.
+\newblock In {\em Proceedings of EACL}, pages 2482--2492, 2021.
+\newblock \url{https://aclanthology.org/2021.eacl-main.211/}.
+
+\bibitem{yesterday}
+Ivo Verhoeven, Pushkar Mishra, and Ekaterina Shutova.
+\newblock Yesterday's news: Benchmarking multi-dimensional out-of-distribution
+  generalization of misinformation detection models.
+\newblock {\em Computational Linguistics}, 52(2):619--675, 2026.
+\newblock \url{https://aclanthology.org/2026.cl-2.6/}.
+
+\bibitem{vast}
+Emily Allaway and Kathleen McKeown.
+\newblock Zero-shot stance detection: A dataset and model using generalized
+  topic representations.
+\newblock In {\em Proceedings of EMNLP}, pages 8913--8931, 2020.
+\newblock \url{https://aclanthology.org/2020.emnlp-main.717/}.
+
+\bibitem{contrast}
+Matt Gardner et~al.
+\newblock Evaluating models' local decision boundaries via contrast sets.
+\newblock In {\em Findings of the Association for Computational Linguistics:
+  EMNLP}, 2020.
+\newblock \url{https://aclanthology.org/2020.findings-emnlp.117/}.
 
 \bibitem{artifacts}
 Suchin Gururangan, Swabha Swayamdipta, Omer Levy, Roy Schwartz, Samuel~R.

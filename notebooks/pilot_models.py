@@ -184,7 +184,7 @@ def bert_setup(train, classes):
         states = torch.empty((len(rows),64,768))
         for i in range(0, len(rows), 16):
             states[i:i+16] = encoder(**{k:v[i:i+16] for k,v in tokens.items()}).last_hidden_state
-            if i % 320 == 0:
+            if len(rows) > 1 and i % 320 == 0:
                 print("Frozen encoder", i, "/", len(rows), flush=True)
         return states, tokens.attention_mask
     opt = torch.optim.AdamW([{"params":block.parameters(),"lr":2e-5},
