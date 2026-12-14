@@ -5,6 +5,8 @@ claim_only,all_different,436,1697,0.0
 claim_only,agree_disagree,17,22,0.0
 cnn_bilstm,all_different,436,1697,0.05559702784473427
 cnn_bilstm,agree_disagree,17,22,0.0
+ensemble,all_different,436,1697,0.26516623067823825
+ensemble,agree_disagree,17,22,0.17647058823529413
 parsbert,all_different,436,1697,0.33464644203311233
 parsbert,agree_disagree,17,22,0.2647058823529412
 tfidf_balanced,all_different,436,1697,0.35410626093640124
