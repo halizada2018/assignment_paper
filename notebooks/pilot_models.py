@@ -1,4 +1,4 @@
-"""CPU pilots. Grouped fold 0 only. Never export to the five-fold ensemble folder."""
+"""Shared fold-local training. Default entry point reproduces the Day 3 pilots."""
 import copy
 import hashlib
 import json
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import torch
 from torch import nn
-from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.metrics import accuracy_score, f1_score, roc_auc_score, classification_report
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,26 +21,32 @@ SHA = "4e0276452d76633de56e2eedc35d39f3dfe8d3038a2a192877787ae83105726e"
 SEED = 42
 
 
-def partition(task):
+def partition(task, protocol="grouped", fold=0, dest=DEST):
     assert task in ("fake_news", "stance")
+    assert protocol in ("random", "grouped") and fold in range(5)
     manifest = json.loads((ROOT / "data/splits/outer_folds.json").read_text())
     for name, digest in manifest["sha256_lf"].items():
         if hashlib.sha256((ROOT/name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest:
             raise ValueError(f"Changed fold input: {name}")
     frame = pd.read_csv(ROOT / f"data/processed/{task}.csv", dtype=str)
-    split = pd.read_csv(ROOT / f"data/splits/{task}_grouped.csv")
+    split = pd.read_csv(ROOT / f"data/splits/{task}_{protocol}.csv")
     rows = frame.merge(split, on="sample_id", validate="one_to_one")
     assert len(rows) == len(frame)
-    pool = rows[rows.fold != 0]
-    inner = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=SEED)
-    train, valid = next(inner.split(pool, pool.label, pool.group_id))
-    parts = [pool.iloc[train], pool.iloc[valid], rows[rows.fold == 0]]
+    pool = rows[rows.fold != fold]
+    if protocol == "grouped":
+        inner = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=SEED)
+        train, valid = next(inner.split(pool, pool.label, pool.group_id))
+    else:
+        inner = StratifiedKFold(n_splits=4, shuffle=True, random_state=SEED)
+        train, valid = next(inner.split(pool, pool.label))
+    parts = [pool.iloc[train], pool.iloc[valid], rows[rows.fold == fold]]
     used = set()
     for part in parts:
-        assert not used.intersection(part.group_id)
+        keys = part.group_id if protocol == "grouped" else part.sample_id
+        assert not used.intersection(keys)
         assert set(part.label) == set(pool.label)
-        used.update(part.group_id)
-    path = DEST / f"{task}_grouped_0_partitions.csv"
+        used.update(keys)
+    path = dest / f"{task}_{protocol}_{fold}_partitions.csv"
     ids = pd.concat([p[["sample_id","group_id","fold"]].assign(partition=s)
                      for p,s in zip(parts, ["train","validation","test"])], ignore_index=True)
     if path.exists():
@@ -80,17 +86,18 @@ def cnn_setup(train, classes):
     return model, encode, torch.optim.AdamW(model.parameters(), lr=.002), 4, 32, {"vocab":vocab,"length":96}
 
 
-def run(kind, task):
-    torch.set_num_threads(4)
+def run(kind, task, protocol="grouped", fold=0, dest=DEST, weights=WEIGHTS,
+        setup_fn=None, threads=4):
+    torch.set_num_threads(threads)
     torch.manual_seed(SEED)
-    DEST.mkdir(parents=True, exist_ok=True)
-    WEIGHTS.mkdir(parents=True, exist_ok=True)
+    dest.mkdir(parents=True, exist_ok=True)
+    weights.mkdir(parents=True, exist_ok=True)
     start = time.perf_counter()
-    train, valid, test = partition(task)
+    train, valid, test = partition(task, protocol, fold, dest)
     classes = sorted(train.label.unique())
-    stem = f"{task}_grouped_0_{kind}"
+    stem = f"{task}_{protocol}_{fold}_{kind}"
     print(stem, len(train), len(valid), len(test), flush=True)
-    setup = {"cnn_bilstm":cnn_setup, "parsbert":bert_setup}[kind]
+    setup = setup_fn or {"cnn_bilstm":cnn_setup, "parsbert":bert_setup}[kind]
     model, encode, optimizer, epochs, batch, config = setup(train, classes)
     inputs, validation = encode(train), encode(valid)
     y = torch.tensor([classes.index(s) for s in train.label])
@@ -120,21 +127,21 @@ def run(kind, task):
         if score > best_score:
             best_score, best_epoch, state = score, epoch, copy.deepcopy(model.state_dict())
     model.load_state_dict(state)
-    torch.save(dict(state=state, classes=classes, config=config, epoch=best_epoch), WEIGHTS/f"{stem}.pt")
+    torch.save(dict(state=state, classes=classes, config=config, epoch=best_epoch), weights/f"{stem}.pt")
     scores = predict(encode(test))
     assert np.isfinite(scores).all() and np.allclose(scores.sum(axis=1), 1)
     pred = np.array(classes)[scores.argmax(1)]
     output = test[["sample_id","fold","label"]].copy()
     output[["prob_"+c for c in classes]] = scores
-    output.to_csv(DEST/f"{stem}_predictions.csv", index=False)
+    output.to_csv(dest/f"{stem}_predictions.csv", index=False)
     auc = (roc_auc_score(test.label.eq("true"), scores[:,1]) if len(classes)==2
            else roc_auc_score(test.label, scores, labels=classes, multi_class="ovr", average="macro"))
-    result = dict(task=task, model=kind, protocol="grouped", fold=0, train=len(train),
+    result = dict(task=task, model=kind, protocol=protocol, fold=fold, train=len(train),
                   validation=len(valid), test=len(test), best_epoch=best_epoch, val_macro_f1=history,
                   macro_f1=f1_score(test.label,pred,average="macro"), accuracy=accuracy_score(test.label,pred),
                   roc_auc=auc, seconds=round(time.perf_counter()-start,1),
                   report=classification_report(test.label,pred,output_dict=True,zero_division=0))
-    (DEST/f"{stem}.json").write_text(json.dumps(result,indent=2))
+    (dest/f"{stem}.json").write_text(json.dumps(result,indent=2))
     print(stem, "test macro-F1", result["macro_f1"], "seconds", result["seconds"], flush=True)
     return result
 

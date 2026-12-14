@@ -20,16 +20,30 @@ python -m jupyterlab
 | 02 | Normalize Persian inputs and write processed CSVs |
 | 03 | Create random and grouped fold assignments |
 | 04 | Run TF-IDF baselines, stance ablations and balanced logistic regression |
-| 05 | Pilot partial ParsBERT fine-tuning on grouped fold 0 for both tasks |
-| 06 | Pilot CNN–BiLSTM training on the same partitions |
+| 05 | Fine-tune the final ParsBERT block and task head across both five-fold protocols |
+| 06 | Train CNN–BiLSTM from scratch on the same partitions |
 | 07 | Combine the two neural models' held-out probabilities |
 | 08 | Compute fold metrics and a comparison table for available predictions |
 | 09 | Demonstrate both tasks and measure baseline latency |
 
-Notebooks 05 and 06 use [the shared pilot code](notebooks/pilot_models.py). They save
-grouped fold 0 outputs in results/pilots/. Notebook 08 compares pilots with baselines
-on those same test rows in a separate table. Notebook 07 requires full out-of-fold
-neural probabilities for all five folds and cannot use pilot files.
+Notebooks 05 and 06 call [the fold runner](notebooks/train_folds.py) with the
+[Day 3 model definitions](notebooks/pilot_models.py). Run the notebooks in
+separate kernels after 03, or use the following commands after downloading
+the pinned base checkpoint in notebook 05.
+
+```powershell
+python notebooks/train_folds.py parsbert
+python notebooks/train_folds.py cnn_bilstm
+```
+
+The runner verifies completed runs and resumes missing folds. It counts each
+verified grouped fold 0 pilot once, using the saved validation partition and
+checkpoint. It trains that fold if the pilot is absent. New partitions and
+per-fold logs are under results/neural/ and new checkpoints under models/neural/.
+The runner writes combined probability files under results/metrics/ only after
+verifying all five folds for a task and protocol. Run 08 for individual results.
+Use 07 only for the separate ensemble experiment, then rerun 08.
+Keep outputs from changed training recipes in separate directories.
 Notebook 08 can report the original baseline as soon as notebook 04 has run.
 Notebook 02 runs the [Day 1 audit](data/audit/README.md). Notebook 03 uses the resulting
 components, including conservative shared-passage links. The review combines automated

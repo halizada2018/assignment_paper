@@ -1,0 +1,46 @@
+{
+  "task": "fake_news",
+  "model": "parsbert",
+  "protocol": "grouped",
+  "fold": 4,
+  "train": 1799,
+  "validation": 601,
+  "test": 599,
+  "best_epoch": 1,
+  "val_macro_f1": [
+    0.8621329308045007,
+    0.8119050454637357,
+    0.8395193591455274
+  ],
+  "macro_f1": 0.8291711917773099,
+  "accuracy": 0.8347245409015025,
+  "roc_auc": 0.851490475003964,
+  "seconds": 183.9,
+  "report": {
+    "false": {
+      "precision": 0.8558951965065502,
+      "recall": 0.7480916030534351,
+      "f1-score": 0.7983706720977597,
+      "support": 262.0
+    },
+    "true": {
+      "precision": 0.8216216216216217,
+      "recall": 0.9020771513353115,
+      "f1-score": 0.85997171145686,
+      "support": 337.0
+    },
+    "accuracy": 0.8347245409015025,
+    "macro avg": {
+      "precision": 0.8387584090640859,
+      "recall": 0.8250843771943733,
+      "f1-score": 0.8291711917773099,
+      "support": 599.0
+    },
+    "weighted avg": {
+      "precision": 0.8366127345095203,
+      "recall": 0.8347245409015025,
+      "f1-score": 0.8330276842246659,
+      "support": 599.0
+    }
+  }
+}

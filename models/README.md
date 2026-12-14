@@ -11,3 +11,10 @@ excluded from version control. ParsBERT pilot checkpoints under pilots/ contain
 the last transformer block and task head only. CNN checkpoints include their
 training vocabulary. Both store class order and selected epoch.
 The CPU pilots used PyTorch 2.15.0+cpu and Transformers 5.14.1.
+
+Day 4 uses the same configurations for the remaining folds. Each task and
+model has its original grouped fold 0 checkpoint in pilots/ and nine more in
+neural/. See results/neural/*_training.csv for selected epochs. ParsBERT uses
+the unmodified base checkpoint for each fold. Cached features under
+data/frozen_states/ contain only outputs of the frozen layers in evaluation
+mode and can be regenerated locally. Treat these features as derived data.
