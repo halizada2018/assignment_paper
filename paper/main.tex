@@ -10,6 +10,7 @@
 \newcommand{\titlesecondline}{Persian Fake News and Stance Detection}
 \newcommand{\projecttitle}{\titlefirstline\ \titlesecondline}
 \newcommand{\studentname}{Husain Dad Alizada}
+\newcommand{\teachername}{Dr. Abdulmalik Danlami Mohammad}
 \newcommand{\submissiondate}{14 December 2026}
 
 
@@ -23,6 +24,10 @@
   % Positions in PDF points, measured from the top of the assignment cover.
   \AddToHookNext{shipout/foreground}{%
     \setlength{\unitlength}{1bp}%
+    % https://pbs.twimg.com/profile_images/2021166941080256515/Ukepcwuc_400x400.jpg
+    \put(72,-143){\includegraphics[width=90bp]{aiiu.jpg}}%
+    % https://www.afghanislamicpress.com/en/storage/pictures/JeMjU8KY8KvZnkV6JiCs4YIqI3FH2714gclYz1cA.jpg
+    \put(433,-143){\includegraphics[width=90bp]{mohe.jpg}}%
     \put(0,-201.56){\makebox[\paperwidth]{\fontsize{20.66bp}{25bp}\selectfont
       Afghan International Islamic University}}%
     \put(0,-251.82){\makebox[\paperwidth]{\fontsize{17.22bp}{21bp}\selectfont
@@ -35,6 +40,10 @@
       Submitted by}}%
     \put(0,-469.91){\makebox[\paperwidth]{\fontsize{17.22bp}{21bp}\selectfont
       \studentname}}%
+    \put(0,-539){\makebox[\paperwidth]{\fontsize{14.35bp}{18bp}\selectfont
+      Submitted to}}%
+    \put(0,-576){\makebox[\paperwidth]{\fontsize{17.22bp}{21bp}\selectfont
+      \teachername}}%
     \put(0,-702.78){\makebox[\paperwidth]{\fontsize{14.35bp}{18bp}\selectfont
       Report date: \submissiondate}}%
   }
@@ -43,45 +52,55 @@
 \hypersetup{pageanchor=true}
 
 \begin{abstract}
-A fact-checker may receive a new article about a familiar claim or encounter
-a claim for the first time. In a collection with repeated claims, a random
-test set can give a misleading impression of performance in the second
-setting. We measured the sensitivity of model comparisons to this choice using
-random and group-disjoint five-fold splits of 2,999 Persian news records
-and 1,988 article--claim pairs. We linked repeated claims and similar
-articles before assigning groups to folds. Under random splitting, 8.04\%
-of news rows and 96.83\% of stance rows shared a group with training
-examples. We compared lexical classifiers, a convolutional recurrent
-network, a Persian transformer and a fixed neural ensemble. For stance detection, holding related texts
-together changed which model ranked first. Class-weighted TF--IDF logistic
-regression fell from 57.97 to 47.71 macro-F1 points, while partially fine-tuned
-ParsBERT scored 52.69 and 52.97. News classification changed by less than one
-point for every model. Weighted logistic regression led grouped news evaluation
-at 83.92. Averaging ParsBERT and CNN--BiLSTM probabilities failed to improve
-on the strongest individual model in either task. On articles expressing
-different stances toward the same held-out claim, weighted logistic regression
-correctly labeled both articles in 35.41\% of contrasts on average across
-436 claims, compared with 33.46\% for ParsBERT. In an exploratory analysis
-restricted to pairs where both articles addressed the claim, the ranking
-reversed (9.06\% versus 23.95\% across 149 claims). These results distinguish
-success in filtering irrelevant articles from the harder problem of
-recognizing different positions on a shared claim. We recommend reporting
-both measures alongside class-level errors when evaluating stance systems.
+How well can a Persian stance classifier recognize a denial when it has
+never seen the claim before? A random split of our data gives little
+evidence on this question. Of 1,988 article--claim pairs, 96.83\% shared
+a claim or a linked article with the training set. The corresponding
+figure for 2,999 news records was 8.04\%. We compared five-fold
+cross-validation by row with a second evaluation that kept each group
+of related records in one fold. On stance detection, class-weighted
+TF--IDF logistic regression led under random splitting but fell from
+57.97 to 47.71 macro-F1 points under grouping. ParsBERT scored 52.69
+and 52.97, respectively, taking the lead on unfamiliar claims. Weighted
+logistic regression led both news evaluations, scoring 83.92 on grouped
+folds. On both tasks, the strongest individual model outperformed
+the average of the ParsBERT and CNN--BiLSTM class probabilities.
+
+We also examined articles that expressed different positions on the same
+held-out claim. Across 436 claims, weighted logistic regression correctly
+labeled both articles in 35.41\% of pairs on average, compared with
+33.46\% for ParsBERT. More than half of the pairs contrasted discussion
+with unrelated material. When we restricted this exploratory analysis to
+pairs in which both articles addressed the claim, ParsBERT led by
+23.95\% to 9.06\% across 149 claims. For reviewers who already have
+relevant articles in hand, this narrower comparison better describes
+the decisions they face.
 \end{abstract}
 
 \section{Introduction}
 
-When a Persian-language analyst searches for articles about a public claim,
-the first question may be whether an article supports or challenges it.
-An article can faithfully report a denial of a false claim. Its stance and
-its own factual accuracy therefore require separate labels. We study both
-tasks as aids to prioritizing human review.
+Suppose a report claims that the central library will close tomorrow.
+Three articles discuss the possible closure. A fourth quotes the director
+denying it. A classifier that labels all four articles \emph{Discuss}
+gets three answers right. For a reader looking for a response from the
+library, the one mistake matters most.
 
-Randomly splitting articles can place nearly identical passages or the same
-claim on both sides of a training boundary. A model may then exploit familiar
-wording. The practical question is whether the model one would choose under
-that evaluation still performs best on unfamiliar material. We ask three
-questions.
+This example raises two questions about how we evaluate Persian stance
+classifiers. Has the model already seen the claim in another article?
+And can it tell the denial apart from the surrounding discussion?
+A random split can place the same claim in both training and test data.
+Even when we keep those claims separate, an average score across articles
+tells us little about whether the model recognizes different positions
+on any one claim.
+
+We study this problem alongside a second task, predicting the true or
+false label assigned to a news article. An article can accurately report
+a denial regardless of whether the original claim is true. We therefore
+keep the two sets of labels separate. The news collection also lets us
+examine what happens when articles share wording but have no explicit
+claim field.
+
+Our experiments address three questions.
 
 \begin{enumerate}
   \item How does predictive performance change when test claims and article
@@ -92,35 +111,43 @@ questions.
     both articles in a pair that expresses different stances?
 \end{enumerate}
 
-The unit of prediction and the unit of evaluation differ in this setting.
-Consider a claim with three articles that discuss it and one that rejects
-it. A classifier that returns Discuss for all four gets three rows right
-and misses every contrast involving the rejection. A second claim with
-many articles can dominate a row average even if a reviewer considers the
-two claims equally important. We therefore report performance at the
-level of classes, individual records and claims.
+\subsection{Contributions to knowledge}
 
-Our contribution is an empirical comparison using the same cleaned examples
-throughout. We trace changes in average performance back to the records
-that changed from correct to incorrect, measure which errors the ensemble
-repairs, and separate pairs involving irrelevant material from pairs that
-require a distinction between two relevant articles. This last distinction
-matters for a review queue in which a search system has already filtered
-much of the irrelevant material.
+We measured how often test articles had a counterpart in training
+(Table~\ref{tab:audit}) and traced the effect of changing the split down
+to individual predictions (Table~\ref{tab:transitions}). The choice
+of split changed which stance classifier ranked first. By repeating the
+comparison with only the claim or only the article, we found that scores
+fell even when the model had no access to the claim field
+(Table~\ref{tab:main}).
+
+Our second contribution is a way to examine the mistake in the library
+example. We pair articles with different labels for the same unfamiliar
+claim and count a success only when the classifier gets both right.
+We give each claim equal weight so that a widely reported story cannot
+dominate the result. Separating these pairs by label reveals how often
+success depends on spotting an unrelated article
+(Tables~\ref{tab:pairs} and~\ref{tab:types}).
+
+Two further findings bear on model selection. Combining the networks
+helped identify discussion but cost the ensemble many correct predictions
+of agreement (Table~\ref{tab:class}). For news, a comparatively inexpensive
+lexical classifier led both evaluations. We report its false alarms and
+missed articles alongside CPU timings so that readers can judge the costs
+of screening a similar collection (Tables~\ref{tab:main}
+and~\ref{tab:latency}).
 
 \section{Related Work}
 
 \subsection{What evidence does each task require?}
 
-Research on misinformation spans several prediction targets. A classifier
-trained on labeled articles learns an association between text and the
-collection's verdicts. A stance detector receives a specific target and
-estimates the position expressed toward it. Hardalov et al.\ discuss how
-stance can contribute to misinformation analysis \cite{survey}. Its
-usefulness depends on the speaker and the evidence available. A publisher
-can endorse an inaccurate claim, and several outlets may reproduce that
-endorsement from a single source. Counting endorsements alone would
-overstate the amount of independent evidence.
+A reader who finds five articles endorsing a claim might reasonably ask
+whether the five outlets checked it independently. If each copied the
+same report, counting endorsements would exaggerate the evidence.
+Hardalov et al.\ review how stance detection can contribute to the study
+of misinformation \cite{survey}. In our setting it can help identify
+which articles support a claim, but the text alone may say little about
+the independence of those sources.
 
 FEVER makes the role of evidence explicit by asking systems to determine
 whether a claim is supported, refuted or lacks sufficient evidence in a
@@ -160,15 +187,13 @@ between texts, with a headline playing the role of the target \cite{fnc}.
 Differences in target construction and label frequencies limit comparisons
 of aggregate scores across these tasks.
 
-The distinction between article and headline annotations also affects
-what a model can learn. A headline may quote a claim that the article later
-challenges. Evaluating the headline against the body in that case tests
-their consistency. Evaluating the article against an independently supplied
-claim asks which position the article ultimately conveys. Retaining the
-article-to-claim direction throughout avoids counting a quoted position as
-an independent training target. FarExStance offers a way to extend this
-analysis by asking whether a model can identify the passage that justifies
-its decision \cite{farex}.
+A headline can quote a claim that the article later challenges. Comparing
+the headline with the body then asks whether the two texts agree. Comparing
+the body with a separately supplied claim asks what position the article
+takes. We use the latter annotation throughout. The explanations in
+FarExStance \cite{farex} suggest a useful extension for cases like this
+one, where the passage that justifies the label may appear well below
+the headline.
 
 \subsection{Lexical features, neural encoders and ensembles}
 
@@ -276,20 +301,31 @@ We also ask a complementary question that aggregate scores cannot answer
 directly. When two articles address the same unfamiliar claim and have
 different labels, how often does a model classify both correctly?
 
-We compare the same retained rows under two split rules. For news we
-examine whether errors concentrate on articles that share a group with
-training data. For stance we hold claim wording constant and count how often
-a model gets both sides of a contrast right. Together these comparisons
-separate the choice of test material from the choice of metric.
+Work on unseen topics \cite{vast} suggests holding out the target.
+Contrast sets \cite{contrast} suggest examining two decisions together.
+There is a reason to do both. A model might handle an unfamiliar claim
+well whenever one article is obviously irrelevant, yet confuse discussion
+with endorsement as soon as both articles address the issue. Conversely,
+a model that distinguishes two positions on a familiar claim may have
+encountered much the same wording during training.
+
+The Persian stance collection \cite{zarharan2019} lets us examine both
+possibilities because several articles often address a single claim.
+We keep those articles together during evaluation, then compare the
+model's decisions on each combination of labels. The news collection
+offers a separate check on sensitivity to repeated text. The two corpora
+differ in content and annotation, so we cannot attribute the difference
+between their scores to the presence of a claim field alone.
 
 \section{Data and overlap audit}
 
 \subsection{Records, targets and exclusions}
-We treated a record as the ordered pair of its two text fields. Repeated
-bodies deserve separate consideration because a change in the first field
-can change the interpretation of the article. We used the full input to
-identify redundant examples and the individual fields to define which
-records should travel together during evaluation.
+We used both text fields to decide whether two records were redundant.
+For instance, two publishers might use the same article body under
+different headlines. Removing one would discard a potentially meaningful
+difference. Sending one to training and the other to testing would let
+the model see the entire body in advance. We kept such records together
+in the grouped evaluation.
 
 \paragraph{News.}
 The Kaggle Persian Fake News Dataset \cite{kaggle} contains 3,000 labeled
@@ -324,13 +360,11 @@ Stance & 1,997 & 7 & 2 & 1,988 & 526 & 1,925\\
 \end{tabular}
 \end{table}
 
-The exclusion policy distinguishes two sources of disagreement. For
-identical inputs with different labels, the available fields offer no
-basis for choosing one annotation over the other. For different headlines
-attached to the same text, the headline itself could account for the
-difference. Grouping the latter examples protects the test boundary while
-retaining the ambiguity in the data. The zero in the news conflict column
-of Table~\ref{tab:audit} counts exclusions and does not imply unanimous labels.
+The two conflicts illustrate why the distinction matters. In stance,
+both inputs were identical, so the available text gave us no reason to
+prefer either label. In news, the headlines differed. We retained that
+disagreement in the data, which explains the zero in the news exclusion
+column of Table~\ref{tab:audit}.
 
 \subsection{Constructing article and claim groups}
 We applied Unicode NFKC, standardized Arabic yeh and kaf to their Persian
@@ -353,12 +387,11 @@ distant paraphrases.
 
 \subsection{Interpreting corpus composition}
 
-The largest news class accounts for 56.29\% of retained records. In the
-stance corpus Discuss alone accounts for 53.32\%, whereas Agree accounts
-for 6.84\%. The corresponding counts matter for interpretation. A model
-that assigns Discuss to every article would exceed half of all stance
-records in accuracy and recover none of the 342 articles labeled Agree or
-Disagree. This is an arithmetic reference based on the observed frequencies.
+True accounts for 56.29\% of the news records. The stance labels are
+more uneven. Discuss accounts for 53.32\% of the articles and Agree for
+just 6.84\%. Always predicting Discuss would give a classifier more than
+50\% accuracy while missing all 342 examples of agreement or disagreement.
+This simple calculation motivated our choice of macro-F1.
 
 The 532 claim keys form only 526 components because article links can
 connect different claims. For example, if a body appears under two claims,
@@ -441,15 +474,14 @@ thresholds. A high ranking score can coexist with poor recall at the
 chosen decision rule. We therefore give the actual decisions alongside
 the summaries.
 
-For error analysis we pool the five held-out partitions and join predictions
-by sample identifier. For each model, a record can be correct under both
-protocols, correct only under random splitting, correct only under grouping
-or incorrect under both. The difference between the middle two counts
-measures the net change in correct predictions. Their sum measures how
-often correctness changed. Neither quantity is a difference in macro-F1.
-The same matching principle applies when comparing the ensemble with a
-constituent on a fixed split. Pooling counts also gives a reviewer the
-total number of false alarms across the corpus.
+To see what changed for individual articles, we joined the held-out
+predictions by sample identifier. For each model we counted how many
+records it got right under both splits, under just one split, or under
+neither. If a classifier loses 30 correct decisions and gains 30 others,
+its total stays the same even though 60 articles change status. We use
+the same comparison to count the errors that averaging repairs or
+introduces relative to ParsBERT. These counts describe individual
+decisions, whereas macro-F1 weights each class equally.
 
 \subsection{Joint success within a claim}
 \label{sec:paired}
@@ -502,15 +534,18 @@ receives zero precision by convention.
 
 \subsection{RQ1. Does grouping change the model ranking?}
 
-For stance, the answer depended on the classifier (Table~\ref{tab:main}).
-Weighted logistic regression led random evaluation by 5.28 macro-F1 points
-over ParsBERT. On grouped folds ParsBERT led by 5.27 points. The change
-came mainly from the 10.27-point decline for weighted logistic regression.
-ParsBERT changed by just $+0.28$ points, small relative to its fold variation
-(Figure~\ref{fig:compare}). The claim-only model lost 9.58 points. Removing
-the claim from the unweighted two-input model improved grouped macro-F1
-by 0.79 points. These ablations suggest that simple concatenation made
-limited use of the relation between the two texts.
+The two leading stance models exchanged places (Table~\ref{tab:main}).
+On random folds, weighted logistic regression led ParsBERT by 5.28
+macro-F1 points. On grouped folds, ParsBERT led by 5.27. Almost all of
+that shift came from the lexical model, which lost 10.27 points.
+ParsBERT gained 0.28 points, a small change compared with the variation
+across its five folds (Figure~\ref{fig:compare}).
+
+The claim-only classifier lost 9.58 points. Yet omitting the claim
+entirely did little harm to unweighted logistic regression. On grouped
+folds the article alone scored 0.79 points higher than the combined
+input. Simply appending the claim to the article gave this classifier
+little advantage.
 
 \begin{table}[htbp]
 \centering\small
@@ -608,8 +643,8 @@ in the lexical model's total, 57 came from the difference in false-label
 counts. The two models thus recovered almost the same number of true
 articles, although their individual decisions could differ.
 
-For a reviewer using the false prediction as a flag, weighted TF--IDF
-would send 1,253 records to review, including 207 labeled true. Another
+If reviewers checked every article that weighted TF--IDF labeled false, they
+would read 1,253 articles, including 207 labeled true. Another
 265 records labeled false would receive no flag. ParsBERT would flag
 1,197 records, including 208 labeled true, and miss 322 labeled false.
 In this collection, reviewing fewer flags with ParsBERT would chiefly
@@ -635,20 +670,20 @@ a failure to recognize relevance or commitment to a position.
 
 \subsection{RQ2. Did averaging improve on the strongest individual model?}
 
-For each task and protocol we identified the individual model with the
-highest mean macro-F1, then compared it with the fixed ensemble on matched
-folds. The ensemble lost to that model in every fold of all four comparisons.
-Under grouping, it trailed weighted logistic regression by 2.38 points for
-news and ParsBERT by 4.95 points for stance. Against ParsBERT alone, the
-grouped news ensemble corrected 78 mistakes and introduced 87.
+In each of the four comparisons in Table~\ref{tab:main}, we took the
+individual model with the highest mean macro-F1 as our reference. The
+ensemble trailed that model on every fold. On grouped data the gap was
+2.38 points behind weighted logistic regression for news and 4.95 points
+behind ParsBERT for stance.
 
-On grouped stance rows, the ensemble corrected 180 ParsBERT errors and
-introduced 186. This small net change conceals a redistribution of errors
-(Table~\ref{tab:class}). Correct Discuss predictions rose from 641 to 726,
-while correct Agree predictions fell from 57 to 23. Because macro-F1 gives
-each class equal weight, the cost of missing a rare stance is more visible
-in macro-F1 than in accuracy. The result concerns this particular pair of
-models and the fixed averaging rule.
+Which decisions did averaging change? On grouped news data, the ensemble
+corrected 78 errors that ParsBERT made and introduced 87 others. On
+stance, it corrected 180 and introduced 186. The net loss of six correct
+stance predictions hides a much larger shift between classes. Averaging
+raised the number of correct Discuss predictions from 641 to 726 but
+reduced correct Agree predictions from 57 to 23 (Table~\ref{tab:class}).
+A reviewer looking specifically for endorsements would have found fewer
+than half as many correct examples with the ensemble.
 
 \begin{table}[htbp]
 \centering\small
@@ -793,22 +828,28 @@ review task rather than an improvement in the trained model.
 
 \subsection{Choosing a split for the intended use}
 
-The two corpora offer different opportunities for familiarity. In the news
-collection only 241 articles had an exposed component in the random
-protocol. Large changes on those articles can have little influence on
-an average over nearly 3,000 rows. In stance the unexposed random subset
-contains just 63 rows. Estimating generalization to new claims from those
-rows alone would give a small and potentially atypical sample. Grouping
-allows every retained example to serve once as a test of unfamiliar
-components.
+A random test fold mixes two situations that a reviewer can often
+distinguish in practice. A developing story may generate another article
+about a claim already under review. A tip arriving for the first time
+may concern a claim the reviewer has never seen. The random stance folds
+tell us much more about the first situation. Only 63 of the 1,988 records
+had no link to the corresponding training set. Those 63 articles may
+also be unusual precisely because their claims attracted little coverage.
+Grouping lets us test every article once without exposing the model to
+its claim group.
 
-The claim-only loss is consistent with recurring claims carrying
-information about their label distributions. The body-only loss is also
-substantial. This second result rules out a simple explanation in which
-only the explicit claim field matters. Articles on the same subject can
-share names and phrases, and grouping can change how often those features
-are available during training. Separating these mechanisms would require
-independently varying claim and article overlap wherever the data permit.
+For news, the balance was almost the reverse. Only 241 articles shared
+a group with training data under random splitting. The CNN--BiLSTM
+results show how easily a change in this small subset can disappear
+in the overall mean. Its error rate rose by more than nine percentage
+points on those articles, while a smaller fall across the other 2,758
+articles offset the increase.
+
+One clue to the stance results comes from the body-only classifier.
+It lost 7.83 macro-F1 points under grouping despite never receiving a
+claim as input. Reports on the same event often repeat names and phrases.
+Grouping may have reduced access to those cues. To test that explanation,
+we would need to vary article overlap while keeping claim exposure fixed.
 
 \subsection{Choosing a model for the review stage}
 
@@ -837,24 +878,25 @@ logistic pipelines were refitted on all retained rows solely for the demo.
 The neural options use grouped fold 0 checkpoints, with equal averaging
 for the ensemble. The five-fold tables use only out-of-fold predictions.
 
-\paragraph{Demonstration procedure.}
-Select the task before entering text. For news, inspect the headline and
-body as a single record. For stance, state the proposition explicitly,
-keep it fixed and compare the output for two different articles. Read the
-article for the speaker, the proposition being quoted and any subsequent
-denial. Record the prediction before inspecting the reference answer
-when demonstrating a held-out case. For an evaluation example, use the
-saved prediction for its own outer fold, since a demonstration checkpoint
-may have seen that example.
+\paragraph{A missed denial.}
+We tried a short fictional example in Persian. The claim says that the
+central library will close tomorrow. In the accompanying article, the
+director denies the report and says the library will open as usual.
+We expected \emph{Disagree}. All five models returned \emph{Discuss}.
 
-\paragraph{Failure case.}
-In a fictional example the claim says that the central library will close
-tomorrow. The article quotes the director denying the closure and confirming
-normal hours. All five demonstration models returned Discuss, although
-the passage explicitly contradicts the claim. A reviewer should see the
-underlying text and check the denial before acting. On the grouped stance
-data, just 57 of ParsBERT's 245 Agree predictions were correct. Treating
-scores as calibrated confidence would be especially risky in this setting.
+The error is easy to check by reading the director's statement. What
+we cannot tell from a single example is how often the models make that
+mistake. For that we return to the held-out results. On grouped folds,
+ParsBERT assigned Discuss to 32 of the 206 articles labeled Disagree
+(Table~\ref{tab:confusion}). Those 32 cases share the same pair of
+labels, though the reasons for each error may differ.
+
+For a live comparison, a reader can keep the claim fixed in Notebook 09
+and replace the denial with a confirmation. The change in the class
+scores illustrates how the model responds to the wording. When examining
+a record from the study itself, we use the saved prediction from its own
+test fold because a demonstration model may have seen the article during
+training.
 
 \begin{table}[htbp]
 \centering\small
@@ -886,21 +928,23 @@ measurements illustrate interactive use on short inputs.
 
 \section{Limitations and responsible use}
 
-The news collection and annotation process could not be independently
-verified. The results measure agreement with the supplied labels. Neither
-dataset establishes factual correctness for a new event. The study uses one
-seed and two corpora, and variation across five overlapping training sets
-does not provide independent replications. Grouping changes the training
-sample as well as exposure, so the comparisons cannot isolate a causal
-effect of memorization. A small difference between means does not establish
-equivalence. Neural models reserved validation data and truncated long
-inputs, whereas the lexical baselines used the full outer training set.
-A short input budget can remove decisive evidence late in an article.
+We could not independently verify how the news collection was assembled
+or how its labels were assigned. The models learn to predict the labels
+in that collection. Treating a prediction of \emph{false}
+as proof of fabrication could wrongly discredit a publisher. A reviewer
+should check the original source and the evidence behind the story before
+acting on a flag. The demonstration processes invented examples locally.
+Anyone redistributing article text should first check the dataset terms.
 
-False accusations and missed corrections can harm publishers and readers.
-Human reviewers should verify sources and context before publication or
-moderation. The demo uses invented examples and processes text locally.
-Dataset permissions should be checked before redistributing article text.
+Our comparisons reflect one split seed and the configurations we tested.
+The training sets overlap across folds, so the five scores are dependent.
+The networks also reserved validation examples and read truncated inputs.
+The lexical models used the full outer training partition and could draw
+on words late in the article. A denial near the end of a long report,
+for example, might never reach a neural classifier. We cannot isolate
+the effect of architecture from these differences in training and input
+length. Nor can we infer how much a model memorized simply by changing
+the split, since that also changes which examples it learns from.
 
 \subsection{Validity of the paired evaluation}
 
@@ -947,79 +991,62 @@ and future events.
 \clearpage
 \section{Conclusion}
 
-The choice of evaluation protocol changed which model we would select
-for Persian stance detection. Its effect on news classification was much
-smaller. We reached these conclusions by evaluating the same 2,999 news
-records and 1,988 article--claim pairs under two five-fold protocols.
-The distinction between the tasks matters in practice. A news prediction
-estimates how an article would be labeled in the source collection.
-A stance prediction describes the position an article takes toward a
-specified claim. Neither prediction establishes whether the claim is true.
+For someone reviewing a claim for the first time, the most telling figure
+in this study may be the number of stance records that had no link to
+training data under random splitting. There were just 63 out of 1,988.
+A model chosen on the strength of that evaluation would have been
+weighted TF--IDF logistic regression. Once we kept all articles about
+each claim together, we would have chosen ParsBERT.
 
-The overlap audit helps explain why the two protocols answer different
-questions. Under random splitting, 96.83\% of stance records shared a
-claim or article component with training data, compared with 8.04\% of
-news records. For an analyst encountering a claim for the first time,
-the grouped evaluation is therefore the more informative comparison.
-It keeps every occurrence of the normalized claim and every linked
-article together. Related topics and writing styles can still recur
-across folds.
+The reason for the change becomes clearer when we follow each model
+across the two evaluations. Weighted TF--IDF fell from 57.97 to 47.71
+macro-F1 points. ParsBERT moved only slightly, from 52.69 to 52.97.
+The decline also appeared when we trained a classifier on article bodies
+alone. Removing the claim field was therefore insufficient to remove the
+model's sensitivity to how we divided the collection.
 
-On stance detection, class-weighted TF--IDF logistic regression led on
-random folds with 57.97 macro-F1 points, ahead of ParsBERT at 52.69.
-On grouped folds, the lexical model fell to 47.71 while ParsBERT scored
-52.97. The reversal arose mainly from the decline in lexical performance.
-Both the claim-only and body-only classifiers also lost ground under
-grouping. This suggests that familiarity with the wording of articles
-deserves attention alongside repeated claims when constructing a stance
-benchmark.
+The news results give us a useful boundary for this finding. Only 8.04\%
+of news records shared a group with training examples under random
+splitting. Weighted TF--IDF led under both protocols, with 83.87 macro-F1
+points on random folds and 83.92 on grouped folds. Of its 58 additional
+correct decisions over ParsBERT on grouped data, 57 came from the
+difference in how many articles labeled false each model identified.
+For a team screening a similar collection, this relatively inexpensive
+classifier is a reasonable starting point. The 207 articles it flagged
+despite their true labels illustrate the cost of acting on its predictions
+without checking the evidence.
 
-For news classification, weighted TF--IDF led under both protocols,
-scoring 83.87 macro-F1 points on random folds and 83.92 on grouped folds.
-Its advantage over ParsBERT on grouped data was concentrated in articles
-labeled false. It correctly identified 1,046 of these articles compared
-with 989 for ParsBERT, while the two models differed by only one correct
-prediction in their totals for articles labeled true. These results
-support using the lexical model as a baseline for screening similar
-collections. Its 207 false alarms and 265 missed false articles also
-show why a reviewer must examine the underlying evidence.
+Combining the networks offered little help. Equal averaging never beat
+the strongest individual model in any task and split combination.
+On grouped stance data, the ensemble made just six fewer correct
+predictions than ParsBERT overall. Yet it identified only 23 of the
+136 endorsements, compared with 57 for ParsBERT. A team collecting
+examples of support for a claim would notice that difference immediately.
 
-Equal averaging of ParsBERT and CNN--BiLSTM probabilities failed to
-outperform the strongest individual model in any of the four task and
-protocol combinations. On grouped stance data, averaging increased
-correct Discuss predictions from 641 to 726 relative to ParsBERT, but
-reduced correct Agree predictions from 57 to 23. An evaluation based
-only on the total number of correct decisions would obscure this loss
-of sensitivity to agreement.
+The library example illustrates a problem that remains even after we
+hold out entire claims. A reviewer who has already found several articles
+on the closure needs to know which one carries the denial. In our broadest
+paired comparison, the most frequent distinction was between a discussion
+of the claim and an unrelated article. Weighted TF--IDF led on that
+comparison, correctly labeling both articles in 35.41\% of pairs on
+average across claims, against 33.46\% for ParsBERT.
 
-The within-claim analysis revealed a further distinction between filtering
-irrelevant material and recognizing different positions. Across 436
-claims with contrasting labels, weighted TF--IDF correctly classified
-both articles in 35.41\% of pairs on average, compared with 33.46\% for
-ParsBERT. Discuss--Unrelated was the most common contrast. When we
-restricted the analysis to the 149 claims with pairs of relevant articles,
-ParsBERT led by 23.95\% to 9.06\%. Even this stronger result represents
-joint success on fewer than one quarter of relevant pairs on average.
-Only 17 claims contained direct Agree--Disagree contrasts, so conclusions
-about opposing positions remain tentative.
+When we considered only pairs in which both articles addressed the claim,
+ParsBERT led by 23.95\% to 9.06\%. Even the higher figure amounts to
+success on fewer than one pair in four on average. The narrower comparison
+also draws on a different mix of claims. Only 17 had articles expressing
+both direct agreement and disagreement. We would want more independently
+reviewed examples of those opposing positions before drawing a firm
+conclusion about how well either model recognizes a denial.
 
-For a review team, the practical recommendation is to choose the test
-set around the work that remains after retrieval. If reviewers already
-have relevant articles about an unfamiliar claim, grouped results on
-relevant pairs give a closer estimate of that task than an overall score
-that includes unrelated articles. Class-specific precision and recall
-then show how many potential corrections a reviewer may miss and how many
-false alarms require attention.
-
-These findings are conditional on two collections, one split seed and
-the grouping rules used here. Manual review of near-duplicates remains
-incomplete, and changing the folds also changes the training examples.
-The observed differences cannot establish how much any model memorized.
-The next priority is to validate the paired comparison on independently
-reviewed claims with more explicit endorsements and denials, then test
-whether the ranking persists on later articles from unseen publishers.
-Until then, the strongest use of these models is to help reviewers
-prioritize articles and locate disagreements for further investigation.
+For future evaluations of Persian stance detection, we recommend reporting
+how often test claims recur in training and how often a classifier gets
+both sides of a contrast right. Showing the label combinations alongside
+that score lets readers judge whether the test resembles their own work.
+A team searching a broad news archive needs to filter irrelevant articles.
+A team reading reports it has already selected needs to distinguish what
+each report says about the claim. Our results show why the same model
+need not be the best choice for both teams.
 
 \clearpage
 \begingroup

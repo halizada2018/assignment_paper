@@ -4,8 +4,7 @@
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \citation{survey}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{1}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}What evidence does each task require?}{1}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Contributions to knowledge}{1}{subsection.1.1}\protected@file@percent }
 \citation{fever}
 \citation{parsfever}
 \citation{shu}
@@ -20,9 +19,11 @@
 \citation{asiri}
 \citation{bert}
 \citation{farahani2020}
-\citation{dres}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}What evidence does each task require?}{2}{subsection.2.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Persian news classification and claim-relative stance}{2}{subsection.2.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Lexical features, neural encoders and ensembles}{2}{subsection.2.3}\protected@file@percent }
+\citation{dres}
 \citation{dedup}
 \citation{bucos}
 \citation{delloglio}
@@ -33,10 +34,13 @@
 \citation{fnc}
 \citation{contrast}
 \citation{artifacts}
+\citation{vast}
+\citation{contrast}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Overlap, label leakage and domain transfer}{3}{subsection.2.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.5}What counts as an unseen example?}{3}{subsection.2.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Metrics and diagnostic comparisons}{3}{subsection.2.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Research gap and contribution}{3}{subsection.2.7}\protected@file@percent }
+\citation{zarharan2019}
 \citation{kaggle}
 \citation{zarharan2019}
 \@writefile{toc}{\contentsline {section}{\numberline {3}Data and overlap audit}{4}{section.3}\protected@file@percent }
@@ -46,8 +50,8 @@
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces From labeled records to evaluation units. Exclusions count rows. The last column counts retained rows whose group occurs in training under the random protocol.}}{4}{table.1}\protected@file@percent }
 \newlabel{tab:audit}{{1}{4}{From labeled records to evaluation units. Exclusions count rows. The last column counts retained rows whose group occurs in training under the random protocol}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Constructing article and claim groups}{4}{subsection.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Interpreting corpus composition}{4}{subsection.3.3}\protected@file@percent }
 \citation{farahani2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Interpreting corpus composition}{5}{subsection.3.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4}Experimental design}{5}{section.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Splits and model selection}{5}{subsection.4.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Models}{5}{subsection.4.2}\protected@file@percent }
@@ -55,7 +59,7 @@
 \@writefile{toc}{\contentsline {paragraph}{ParsBERT.}{5}{section*.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{CNN--BiLSTM.}{5}{section*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Ensemble and metrics.}{5}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Aggregation and matched comparisons}{5}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Aggregation and matched comparisons}{6}{subsection.4.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Joint success within a claim}{6}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:paired}{{4.4}{6}{Joint success within a claim}{subsection.4.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Reproducibility and checks}{6}{subsection.4.5}\protected@file@percent }
@@ -84,18 +88,17 @@
 \newlabel{tab:types}{{7}{10}{Joint success by stance combination in percent, averaged over eligible claims. Weighted denotes weighted TF--IDF and CNN denotes CNN--BiLSTM. Claims can occur in multiple rows. The final row combines all pairs where both articles are relevant}{table.7}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{10}{section.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Choosing a split for the intended use}{10}{subsection.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Choosing a model for the review stage}{10}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Choosing a model for the review stage}{11}{subsection.6.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Demonstration and practical implications}{11}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Demonstration procedure.}{11}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Failure case.}{11}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A missed denial.}{11}{section*.7}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Warm single-example latency in milliseconds on an Intel Core i7-1255U CPU. PyTorch used four threads.}}{11}{table.8}\protected@file@percent }
 \newlabel{tab:latency}{{8}{11}{Warm single-example latency in milliseconds on an Intel Core i7-1255U CPU. PyTorch used four threads}{table.8}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and responsible use}{11}{section.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Validity of the paired evaluation}{12}{subsection.8.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {9}Future work}{12}{section.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Strengthen the grouping audit.}{12}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Collect evidence for opposing positions.}{12}{section*.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Evaluate review strategies prospectively.}{12}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Strengthen the grouping audit.}{12}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Collect evidence for opposing positions.}{12}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluate review strategies prospectively.}{12}{section*.10}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{13}{section.10}\protected@file@percent }
 \bibstyle{unsrt}
 \bibdata{references}

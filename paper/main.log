@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  14 DEC 2026 13:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  16 DEC 2026 04:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -253,7 +253,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip51
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 18
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 19
 .
 
 (C:\Program Files\MiKTeX\tex/latex/lm\t1lmr.fd
@@ -265,24 +265,24 @@ File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 18.
-LaTeX Font Info:    ... okay on input line 18.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -339,62 +339,71 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 (C:\Program Files\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 18.
+Package hyperref Info: Link coloring OFF on input line 19.
  (main.out)
 (main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 20.
+Package hyperref Info: Option `pageanchor' set `false' on input line 21.
+<aiiu.jpg, id=151, 401.5pt x 401.5pt>
+File: aiiu.jpg Graphic file (type jpg)
+<use aiiu.jpg>
+Package pdftex.def Info: aiiu.jpg  used on input line 51.
+(pdftex.def)             Requested size: 90.3375pt x 90.33359pt.
+<mohe.jpg, id=152, 323.70938pt x 323.70938pt>
+File: mohe.jpg Graphic file (type jpg)
+<use mohe.jpg>
+Package pdftex.def Info: mohe.jpg  used on input line 51.
+(pdftex.def)             Requested size: 90.3375pt x 90.3367pt.
  [1
 
 {C:/Users/Alizada/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Program 
-Files/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}]
-Package hyperref Info: Option `pageanchor' set `true' on input line 43.
+Files/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./aiiu.jpg> <./mohe.jpg>]
+Package hyperref Info: Option `pageanchor' set `true' on input line 52.
  [1] [2] [3]
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3
-17.
-
-(C:\Program Files\MiKTeX\tex/latex/lm\ot1lmr.fd
+53.
+ (C:\Program Files\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3
-17.
+53.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-317.
+353.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-317.
+353.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 317.
+(Font)              <9> on input line 353.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 317.
+(Font)              <6> on input line 353.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 317.
+(Font)              <5> on input line 353.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 341.
+(Font)              <10> on input line 375.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 341.
+(Font)              <7> on input line 375.
  [4{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Program Files/
 MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Program Files/MiKTeX/fonts/enc/dvip
-s/lm/lm-rm.enc}] [5{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] 
-[6]
-<../results/figures/ensemble_comparison.png, id=259, 794.97pt x 332.442pt>
+s/lm/lm-rm.enc}] [5] [6{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathex.en
+c}]
+<../results/figures/ensemble_comparison.png, id=282, 794.97pt x 332.442pt>
 File: ../results/figures/ensemble_comparison.png Graphic file (type png)
 <use ../results/figures/ensemble_comparison.png>
 Package pdftex.def Info: ../results/figures/ensemble_comparison.png  used on in
-put line 548.
+put line 583.
 (pdftex.def)             Requested size: 389.55266pt x 162.90814pt.
  [7
 
@@ -420,13 +429,13 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-04-28>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 58F854D503B413A75F38A261C725E5CC;7953.
+(rerunfilecheck)             Checksum: B7A5DE46D2544FD4D32F57A15E32B35B;8147.
  ) 
 Here is how much of TeX's memory you used:
- 9602 strings out of 467683
- 148221 string characters out of 5424781
- 581207 words of memory out of 5000000
- 38442 multiletter control sequences out of 15000+600000
+ 9618 strings out of 467683
+ 148459 string characters out of 5424781
+ 581243 words of memory out of 5000000
+ 38458 multiletter control sequences out of 15000+600000
  706256 words of font info for 77 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,9n,79p,433b,608s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -444,9 +453,9 @@ m/lmri10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmri9.pfb><C:/Progr
 am Files/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Program Files/MiKTeX/fonts
 /type1/public/lm/lmsy7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy9
 .pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
-Output written on main.pdf (16 pages, 525473 bytes).
+Output written on main.pdf (16 pages, 629473 bytes).
 PDF statistics:
- 468 PDF objects out of 1000 (max. 8388607)
+ 486 PDF objects out of 1000 (max. 8388607)
  100 named destinations out of 1000 (max. 500000)
- 294 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 312 words of extra memory for PDF output out of 10000 (max. 10000000)
 

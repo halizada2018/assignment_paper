@@ -1,0 +1,22 @@
+file:///C:/Users/Alizada/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations/container_tools/artifact_tool_utils.mjs:483
+  const error = new Error(`${message}${details ? `\n${details.slice(0, 8000)}` : ""}`, {
+                ^
+
+Error: chart-data-snapshot validator did not pass
+{"error": "[WinError 5] Access is denied: 'C:\\\\Users\\\\Alizada\\\\Desktop\\\\Machine Learning\\\\assignment_paper\\\\.chart-data-e4gpv3\\\\.literal-chart-snapshot-e7s6jmwj' -> 'C:\\\\Users\\\\Alizada\\\\Desktop\\\\Machine Learning\\\\assignment_paper\\\\.chart-data-e4gpv3\\\\candidate.pptx'", "error_category": "PermissionError", "ok": false}
+    at processFailure (file:///C:/Users/Alizada/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations/container_tools/artifact_tool_utils.mjs:483:17)
+    at executeOptionalValidator (file:///C:/Users/Alizada/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations/container_tools/artifact_tool_utils.mjs:541:11)
+    at preparePortableChartData (file:///C:/Users/Alizada/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations/container_tools/artifact_tool_utils.mjs:746:22)
+    at async finalizePresentation (file:///C:/Users/Alizada/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations/container_tools/artifact_tool_utils.mjs:933:24)
+    at async file:///C:/Users/Alizada/Desktop/Machine%20Learning/assignment_paper/.deck/build.mjs:104:1 {
+  code: 'PRESENTATION_VALIDATION_FAILED',
+  validator: 'chart-data-snapshot',
+  exitCode: 2,
+  signal: null,
+  stdout: '',
+  stderr: `{"error": "[WinError 5] Access is denied: 'C:\\\\\\\\Users\\\\\\\\Alizada\\\\\\\\Desktop\\\\\\\\Machine Learning\\\\\\\\assignment_paper\\\\\\\\.chart-data-e4gpv3\\\\\\\\.literal-chart-snapshot-e7s6jmwj' -> 'C:\\\\\\\\Users\\\\\\\\Alizada\\\\\\\\Desktop\\\\\\\\Machine Learning\\\\\\\\assignment_paper\\\\\\\\.chart-data-e4gpv3\\\\\\\\candidate.pptx'", "error_category": "PermissionError", "ok": false}\r\n`,
+  report: undefined,
+  [cause]: undefined
+}
+
+Node.js v24.22.1
