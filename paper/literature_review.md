@@ -1,238 +1,151 @@
-# Findings and future work across 28 papers
+# Literature review for the Persian news and stance study
 
-This targeted review covers the PDFs in `01_papers`. Links point to the local originals. Page numbers count from the first PDF page and mark an entry point into the discussion or conclusion. Results are reported by the authors and have not been independently replicated. Scores across datasets, labels, splits and averaging methods are not directly comparable.
+The numbered studies match the manuscript bibliography. Page numbers below count from the first page of each downloaded PDF. The [reference guide](reference-guide.md) lists publication page ranges separately. The [earlier review of 28 papers](literature_review_01.md) concerns a different folder and uses its own numbering.
 
-## Implications for the Persian study
+## What the evidence supports
 
-The most relevant comparison is how much macro-F1 changes for the same model and examples when related records stay together. Papers 4, 14 and 15 describe different problems. A shift to a new dataset changes the input distribution. Label leakage exposes answers. Threshold choice changes how scores translate into decisions. Holding out claims tests familiarity with claims and cannot by itself isolate all three problems.
+A familiar claim, a familiar publisher and a feature that includes the verdict can each make a test easier through different mechanisms. Our study varies how related articles and claims enter the folds. It does not isolate publisher effects or show how much a classifier memorized. The paired analysis also depends on how many contrasts involve unrelated articles, which the Persian dataset designers explicitly sought.
 
-1. Record overlap in every random fold and confirm zero overlap for the chosen grouping keys in grouped folds. Complete article duplicate review before fixing the final folds. Check for repeated stance bodies across claims separately.
-2. Compare the equal-weight ensemble with both individual networks and the classical baseline on identical saved folds. Report grouped minus random macro-F1 and the ensemble margin over the strongest individual model.
-3. Report recall for Agree and Disagree separately. Inspect where the neural models make different errors. Any threshold or ensemble weight selection belongs inside training-fold validation.
-4. Reserve publisher, time and topic transfer for a follow-up with reliable metadata. Treat stance as a relation to a claim and keep it separate from truth classification.
+## Evidence by reference
 
-## Paper-by-paper evidence
+### 1. [A Survey on Stance Detection for Mis- and Disinformation Identification](../02_papers/A%20Survey%20on%20Stance%20Detection%20for%20Mis-%20and%20Disinformation%20Identification.pdf)
 
-### 1. [Comprehensive benchmark](<../01_papers/A comprehensive Benchmark for fake news detection.pdf>)
+Hardalov et al. describe stance both as a formulation of verification and as one component of a larger process. (PDF pp. 2–3, Fig. 1.)
 
-**Finding** · Classical classifiers trained and predicted quickly. Neural models captured contextual and visual features at a higher training cost.
+We use stance to locate positions. A stance label alone cannot verify a claim.
 
-**Authors’ future work** · Use larger, more varied topic collections and evaluate architectures for real-time detection.
+### 2. [FEVER a large-scale dataset for Fact Extraction and VERification](../02_papers/FEVER%20a%20large-scale%20dataset%20for%20Fact%20Extraction%20and%20VERification.pdf)
 
-*See PDF page 22 onward.*
+FEVER provides evidence sentences for supported and refuted Wikipedia claims and a separate insufficient-information category. (PDF p. 1.)
 
-### 2. [Semi-supervised grasshopper optimization](<../01_papers/A semi supervised fake news detection model using the grasshopper optimization algorithm.pdf>)
+A supplied article can be unrelated even when another document settles the question.
 
-**Finding** · The authors report better accuracy and efficiency than their comparators when a binary grasshopper optimizer selects features for semi-supervised classification.
+### 3. [ParsFEVER a Dataset for Farsi Fact Extraction and Verification](../02_papers/ParsFEVER%20a%20Dataset%20for%20Farsi%20Fact%20Extraction%20and%20Verification.pdf)
 
-**Authors’ future work** · Test contextual embeddings and develop a web interface for submitting articles.
+ParsFEVER reports 22,906 collected claims and over 65% requiring multiple documents. The filtered class counts sum to 21,021. (PDF pp. 1, 5, Table 4.)
 
-*See PDF page 28 onward.*
+These counts concern evidence-based verification and do not describe our stance data.
 
-### 3. [Systematic review of detection challenges](<../01_papers/A systematic literature review and existing challenges toward fake news detection models.pdf>)
+### 4. [FakeNewsNet A Data Repository with News Content, Social Context, and Spatiotemporal Information for Studying Fake News on Social Media](../02_papers/FakeNewsNet%20A%20Data%20Repository%20with%20News%20Content%2C%20Social%20Context%2C%20and%20Spatiotemporal%20Information%20for%20Studying%20Fake%20News%20on%20Social%20Media.pdf)
 
-**Finding** · The review identifies limits of supervised text-only systems and emphasizes matching feature representations to classifiers, especially for long sequences.
+FakeNewsNet combines news content, social context and spatiotemporal information. (PDF p. 1.)
 
-**Authors’ future work** · Add author information and external knowledge, and investigate automated detection in e-commerce.
+Our text links cannot establish who copied a story or trace its spread.
 
-*See PDF page 18 onward.*
+### 5. [Persian Fake News Detection Neural Representation and Classification at Word and Text Levels](../02_papers/Persian%20Fake%20News%20Detection%20Neural%20Representation%20and%20Classification%20at%20Word%20and%20Text%20Levels.pdf)
 
-### 4. [Experimental comparison across datasets](<../01_papers/An Experimental Comparison of the Most Popular Approaches to Fake News Detection.pdf>)
+Samadi et al. compare a classifier over pooled BERT output with convolution over token representations for Persian news. (PDF pp. 1–2.)
 
-**Finding** · The authors report median F1 of 0.86 within datasets and 0.53 across datasets for fine-tuned transformers. Zero-shot Qwen3-32B had a median of 0.77 in both settings.
+The study motivates comparing representations. Our own baseline and folds differ.
 
-**Authors’ future work** · Study differences between a story and the underlying event, and retrieve contextual evidence.
+### 6. [ParsBERT Transformer-based Model for Persian Language Understanding](../02_papers/ParsBERT%20Transformer-based%20Model%20for%20Persian%20Language%20Understanding.pdf)
 
-*See PDF page 41 onward.*
+Farahani et al. evaluate monolingual ParsBERT on sentiment, text classification and named entity recognition. (PDF p. 1.)
 
-### 5. [Explainable PSO and mutual information](<../01_papers/An explainable approach to fake news detection using PSO and mutual information.pdf>)
+The exact checkpoint and partial fine-tuning settings come from our code.
 
-**Finding** · The authors report 92.04% average accuracy across their datasets. A selected feature list makes the inputs to decisions easier to inspect.
+### 7. [Persian Stance Classification Dataset](../02_papers/Persian%20Stance%20Classification%20Dataset.pdf)
 
-**Authors’ future work** · Include expert knowledge or user feedback when selecting features.
+Zarharan et al. distinguish three stance relations and a separate veracity judgment. They requested unrelated articles. Table 7 reports 534 claims and 2,124 articles. Table 6 reports 0.583 macro-F1 for article–claim stance. They propose studying BERT. (PDF pp. 3–7, Tables 5–7.)
 
-*See PDF page 12 onward.*
+Our task file has 1,997 rows before exclusions. Table 5 reports several model scores and does not label its F1 column as macro-F1. We do not compare those scores directly with our grouped results.
 
-### 6. [Feature selection metrics for text classification](<../01_papers/An Extensive Empirical Study of Feature Selection Metrics for Text Classification.pdf>)
+### 8. [FarExStance Explainable Stance Detection for Farsi](../02_papers/FarExStance%20Explainable%20Stance%20Detection%20for%20Farsi.pdf)
 
-**Finding** · Two highly ranked metrics can fail on the same examples. Bi-Normal Separation paired best with odds ratio for precision and with F1 for recall in this analysis.
+FarExStance supplies extractive explanations alongside stance judgments for articles and social posts. (PDF p. 1.)
 
-**Authors’ future work** · Extend scoring to nonbinary features and other domains, and account for correlations among features.
+These are separate annotations. We did not train on FarExStance explanations.
 
-*See PDF page 15 onward.*
+### 9. [A Retrospective Analysis of the Fake News Challenge Stance Detection Task](../02_papers/A%20Retrospective%20Analysis%20of%20the%20Fake%20News%20Challenge%20Stance%20Detection%20Task.pdf)
 
-### 7. [Arabic X posts with BERT and BiLSTM](<../01_papers/Arabic_Fake_News_Detection_on_XTwitter_Using_Bi-LSTM_Algorithm_and_BERT_Embedding.pdf>)
+Hanselowski et al. analyze headline–body stance and report a change in rankings under macro-F1 compared with the challenge score. (PDF pp. 1, 4.)
 
-**Finding** · Light preprocessing preserved useful language cues. The authors report 0.87 accuracy, 0.88 F1 and 0.96 AUC for the combined model.
+Our paired score asks whether both decisions for one claim are correct.
 
-**Authors’ future work** · Evaluate larger cross-domain samples, finer truth categories and social diffusion features.
+### 10. [Behind the cues A benchmarking study for fake news detection](../02_papers/Behind%20the%20cues%20A%20benchmarking%20study%20for%20fake%20news%20detection.pdf)
 
-*See PDF page 13 onward.*
+Gravanis et al. report similar rankings for AdaBoost, bagging and SVM across five datasets. (PDF pp. 11–12, discussion.)
 
-### 8. [Hybrid automated misinformation detection](<../01_papers/Automated Detection of Misinformation A Hybrid Approach for Fake News Detection.pdf>)
+This motivates testing a lexical baseline without assuming a particular classifier will win.
 
-**Finding** · Logistic regression performed strongly with count and TF-IDF representations across the evaluated datasets.
+### 11. [Fake news stance detection using selective features and FakeNET](../02_papers/Fake%20news%20stance%20detection%20using%20selective%20features%20and%20FakeNET.pdf)
 
-**Authors’ future work** · Broaden dataset coverage, refine classification and reduce computational costs.
+FakeNET combines a CNN and LSTM and evaluates PCA and chi-square feature reduction on headline–body stance. (PDF p. 1.)
 
-*See PDF page 19 onward.*
+Our bidirectional recurrent model uses a different input representation.
 
-### 9. [Behind the Cues](<../01_papers/Behind the cues A benchmarking study for fake news detection.pdf>)
+### 12. [Arabic Fake News Detection on XTwitter Using Bi-LSTM Algorithm and BERT Embedding](../02_papers/Arabic_Fake_News_Detection_on_XTwitter_Using_Bi-LSTM_Algorithm_and_BERT_Embedding.pdf)
 
-**Finding** · Across five corpora, engineered features yielded up to 95% accuracy. AdaBoost ranked first, with no statistically significant advantage over SVM and bagging.
+Asiri and Shoaib use AraBERT features and a BiLSTM for Arabic posts on X. (PDF p. 1.)
 
-**Authors’ future work** · Test author, publisher and diffusion features alongside deep learning on larger datasets.
+Our CNN–BiLSTM learns embeddings from the fitting rows.
 
-*See PDF page 13 onward.*
+### 13. [BERT Pre-training of Deep Bidirectional Transformers for Language Understanding](../02_papers/BERT%20Pre-training%20of%20Deep%20Bidirectional%20Transformers%20for%20Language%20Understanding.pdf)
 
-### 10. [CroMe](<../01_papers/CroMe_Multimodal_Fake_News_Detection_Using_Cross-Modal_Tri-Transformer_and_Metric_Learning.pdf>)
+BERT encodes paired sequences together and allows attention across both texts. (PDF pp. 4–5, §3.2.)
 
-**Finding** · Text–image fusion and metric learning improved accuracy on Weibo and Weibo-21 but fell slightly behind the strongest comparison on PolitiFact.
+Truncation limits which evidence reaches the model.
 
-**Authors’ future work** · Test transfer across datasets and performance when either text or images are unavailable.
+### 14. [DRES Fake news detection by dynamic representation and ensemble selection](../02_papers/DRES%20Fake%20news%20detection%20by%20dynamic%20representation%20and%20ensemble%20selection.pdf)
 
-*See PDF page 8 onward.*
+DRES estimates instance difficulty across representations and dynamically selects a representation and ensemble. (PDF p. 1.)
 
-### 11. [DAUD for unseen domains](<../01_papers/Cross-Domain Fake News Detection on Unseen Domains via LLM-Based Domain-Aware User Modeling ( etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf>)
+We average two networks with fixed weights. The ensemble result tests only that rule.
 
-**Finding** · Enriching article and user information with an LLM and aligning relationships improved performance over the tested baselines across three domains.
+### 15. [Deduplicating Training Data Makes Language Models Better](../02_papers/Deduplicating%20Training%20Data%20Makes%20Language%20Models%20Better.pdf)
 
-**Authors’ future work** · Study transfer between domains that share no users.
+Lee et al. show that deduplication reduces training and evaluation overlap in language modeling. (PDF p. 1.)
 
-*See PDF page 8 onward.*
+We keep groups intact and measure exposure in a classification setting.
 
-### 12. [Explainable transformers across domains](<../01_papers/Cross-Domain_Analysis_of_Fake_News_Detection_With_Explainable_Transformers.pdf>)
+### 16. [Data Leakage in Speaker Credibility Features A Systematic Analysis and Correction for the LIAR2 Fake News Benchmark](../02_papers/Data_Leakage_in_Speaker_Credibility_Features_A_Systematic_Analysis_and_Correction_for_the_LIAR2_Fake_News_Benchmark.pdf)
 
-**Finding** · Explanation quality varied independently of accuracy. SHAP was more stable on biomedical material, while LIME was sensitive to wording changes in social posts.
+Bucos separates pre-split aggregation from including the current verdict in speaker history. (PDF p. 1.)
 
-**Authors’ future work** · Ask domain experts to evaluate explanations and extend testing across languages and explanation methods.
+Repeated claims can carry several labels. Exposure alone does not reveal the answer.
 
-*See PDF page 11 onward.*
+### 17. [An Experimental Comparison of the Most Popular Approaches to Fake News Detection](../02_papers/An%20Experimental%20Comparison%20of%20the%20Most%20Popular%20Approaches%20to%20Fake%20News%20Detection.pdf)
 
-### 13. [COAT for fake reviews](<../01_papers/Cross-Domain_Fake_Review_Detection_via_Orthogonal_Counterfactual_Representations.pdf>)
+Dell’Oglio et al. report median F1 of 0.805 and 0.510 for BERT and 0.865 and 0.535 for DeBERTa in experiments E1 and E2, respectively. (PDF pp. 1–2, 36, Table 13.)
 
-**Finding** · Counterfactual transformations and feature alignment improved transfer between review domains. This study concerns consumer reviews.
+These are within-dataset and cross-dataset results on English data. Page 36 refers to the supplied preprint.
 
-**Authors’ future work** · Test very different domains and reduce the cost of BERT-based word replacement.
+### 18. [Decision-Threshold Misalignment in Cross-Domain Fake News Detection An Evaluation of Transformer Encoders](../02_papers/Decision-Threshold%20Misalignment%20in%20Cross-Domain%20Fake%20News%20Detection%20An%20Evaluation%20of%20Transformer%20Encoders.pdf)
 
-*See PDF page 17 onward.*
+Yelmen reports cross-fitted macro-F1 gains of 0.315 for PolitiFact to GossipCop and 0.003 in reverse. (PDF p. 19.)
 
-### 14. [LIAR2 speaker credibility leakage](<../01_papers/Data_Leakage_in_Speaker_Credibility_Features_A_Systematic_Analysis_and_Correction_for_the_LIAR2_Fake_News_Benchmark.pdf>)
+These are differences on a 0–1 scale. We keep the decision rule fixed.
 
-**Finding** · Including a statement’s own verdict in speaker statistics leaked its target. Excluding it brought scores close to the training-only reference. Evaluation labels must stay out of deployed features.
+### 19. [Hidden Biases in Unreliable News Detection Datasets](../02_papers/Hidden%20Biases%20in%20Unreliable%20News%20Detection%20Datasets.pdf)
 
-**Authors’ future work** · Audit similar label-derived metadata in other corpora and address leakage through justifications.
+Zhou et al. report lower performance when training and testing use different news sites. (PDF pp. 1–2.)
 
-*See PDF page 13 onward.*
+Grouping similar text cannot ensure unseen publishers.
 
-### 15. [Decision thresholds across news domains](<../01_papers/Decision-Threshold Misalignment in Cross-Domain Fake News Detection An Evaluation of Transformer Encoders.pdf>)
+### 20. [Yesterday’s News Benchmarking Multi-Dimensional Out-of-Distribution Generalization of Misinformation Detection Models](../02_papers/Yesterday%E2%80%99s%20News%20Benchmarking%20Multi-Dimensional%20Out-of-Distribution%20Generalization%20of%20Misinformation%20Detection%20Models.pdf)
 
-**Finding** · Cross-fitted threshold adjustment improved macro-F1 by 0.315 from PolitiFact to GossipCop and only 0.003 in reverse. Part of the loss depended on how scores became decisions.
+Verhoeven et al. examine time, event, topic, publisher, political bias and misinformation type. (PDF p. 1.)
 
-**Authors’ future work** · Compare calibration and label-shift methods, vary context length and isolate shortcut cues.
+Our group split does not test all six dimensions.
 
-*See PDF page 24 onward.*
+### 21. [Zero-Shot Stance Detection A Dataset and Model using Generalized Topic Representations](../02_papers/Zero-Shot%20Stance%20Detection%20A%20Dataset%20and%20Model%20using%20Generalized%20Topic%20Representations.pdf)
 
-### 16. [N-gram analysis and machine learning](<../01_papers/Detection of Online Fake News Using N-Gram Analysis and Machine Learning Techniques.pdf>)
+Allaway and McKeown introduce VAST to study zero-shot and few-shot topic generalization. (PDF pp. 1–2.)
 
-**Finding** · Unigrams with a linear SVM gave the best reported accuracy of 92% in this experiment.
+A new normalized claim can concern a familiar topic.
 
-**Authors’ future work** · Replicate on additional public datasets including LIAR.
+### 22. [Evaluating Models’ Local Decision Boundaries via Contrast Sets](../02_papers/Evaluating%20Models%E2%80%99%20Local%20Decision%20Boundaries%20via%20Contrast%20Sets.pdf)
 
-*See PDF page 11 onward.*
+Gardner et al. use small, meaningful edits to create contrast sets that often change the label. (PDF p. 1.)
 
-### 17. [DRES](<../01_papers/DRES Fake news detection by dynamic representation and ensemble selection.pdf>)
+Our naturally occurring articles can differ in many ways. Their paired scores cannot isolate one linguistic cue.
 
-**Finding** · Across three datasets, selecting both the representation and the classifier ensemble for each input helped. Ablations supported both choices.
+### 23. [Annotation Artifacts in Natural Language Inference Data](../02_papers/Annotation%20Artifacts%20in%20Natural%20Language%20Inference%20Data.pdf)
 
-**Authors’ future work** · Add user and propagation data, improve difficulty estimation and test adversarial LLM-generated examples.
+Gururangan et al. show that hypothesis-only classifiers recover labels above chance on two inference datasets. (PDF p. 1.)
 
-*See PDF page 9 onward.*
+The claim-only and body-only experiments adapt this diagnostic to stance.
 
-### 18. [Hybrid NLP and machine learning](<../01_papers/Enhancing Fake News Detection with a Hybrid NLP-Machine Learning Framework.pdf>)
+## Dataset citation
 
-**Finding** · The authors report promising results combining NLP features with logistic regression and maximum likelihood estimation.
-
-**Authors’ future work** · Test across languages and cultures and add source, image and video evidence.
-
-*See PDF page 10 onward.*
-
-### 19. [Harris Hawks optimization for UAV intrusion detection](<../01_papers/Enhancing the Harris Hawks Optimization Algorithm With Ambush-Based Operators for Feature Selection in UAV-Based Intrusion Detection Systems.pdf>)
-
-**Finding** · The optimizer performed well on the selected high-dimensional and UAV datasets, with weaker results for linear classifiers. This is indirect evidence about feature selection.
-
-**Authors’ future work** · Combine optimizers and evaluate more linear and deep models in other domains.
-
-*See PDF page 21 onward.*
-
-### 20. [UrduFake shared task](<../01_papers/Ensembled Feature Selection for Urdu Fake News Detection.pdf>)
-
-**Finding** · The team combined three feature selectors over character and word n-grams. Its soft-voting submission trailed the shared-task baseline in average macro-F1.
-
-**Authors’ future work** · Investigate subwords, syllables, morphology and other feature selectors.
-
-*See PDF page 7 onward.*
-
-### 21. [Social media stacking](<../01_papers/Fake News Detection on Social Media Using Ensemble Methods.pdf>)
-
-**Finding** · The stacked classifier achieved higher accuracy than the models compared after experimenting with six feature extraction and four feature selection methods.
-
-**Authors’ future work** · Add multimodal evidence, explain decisions and test adversarial training.
-
-*See PDF page 23 onward.*
-
-### 22. [FakeNET stance detection](<../01_papers/Fake news stance detection using selective features and FakeNET.pdf>)
-
-**Finding** · CNN–LSTM with PCA reached 97.8% accuracy on the authors’ headline–body task. Preprocessing and dimensionality reduction helped. This score cannot establish performance on unseen Persian claims.
-
-**Authors’ future work** · Evaluate larger, more complex datasets and combine classical and deep models.
-
-*See PDF page 14 onward.*
-
-### 23. [Malayalam detection with explanations](<../01_papers/Fake_News_and_Offensive_Content_Detection_in_Malayalam_Using_Machine_Learning_Deep_Learning_and_Transformer_Based_Methods_With_XAI.pdf>)
-
-**Finding** · XLM-RoBERTa reached 99.17% F1 for fake news under ten-fold evaluation within one domain. A separate offensive-content task favored mBERT.
-
-**Authors’ future work** · Examine transfer to other domains and interactions between the two tasks.
-
-*See PDF page 30 onward.*
-
-### 24. [FakeNewsNet repository](<../01_papers/FakeNewsNet A Data Repository with News Content, Social Context, and Spatiotemporal Information for Studying Fake News on Social Media.pdf>)
-
-**Finding** · The repository connects stories to social and temporal context. A preliminary analysis found bots more prevalent in the spread of false news.
-
-**Authors’ future work** · Expand fact-checking sources, filter noisy search results and build an integrated research interface.
-
-*See PDF page 16 onward.*
-
-### 25. [Global–local ensemble for AI-generated fake news](<../01_papers/Global-Local_Ensemble_Detector_for_AI-Generated_Fake_News.pdf>)
-
-**Finding** · Combining global and local features beat the reported conventional baselines. The authors also tested older articles published 6–12 years earlier.
-
-**Authors’ future work** · Model temporal dependencies explicitly and incorporate visual information.
-
-*See PDF page 10 onward.*
-
-### 26. [Systematic review of machine and deep learning](<../01_papers/Machine_Learning_and_Deep_Learning_Approaches_for_Fake_News_Detection_A_Systematic_Review_of_Techniques_Challenges_and_Advancements.pdf>)
-
-**Finding** · Recurring limitations include narrow datasets, classification bias, sensitivity to headline and body cues, and difficulty explaining complex models.
-
-**Authors’ future work** · Develop interpretable systems, diversify datasets, improve automatic fact-checking and combine multiple evidence sources.
-
-*See PDF page 23 onward.*
-
-### 27. [TF-IDF, chi-square and ANN](<../01_papers/TF-IDF, chi-square, and ANN machine learning techniques for fake news anomaly detection in online social networks.pdf>)
-
-**Finding** · The authors rank the neural network above SVM and random forest. Their conclusion lists 98.3% precision, 96.7% recall and 98.45% F1. These do not reconcile under the same simple F1 calculation.
-
-**Review note** · No explicit proposal in the conclusion. My recommendation is to verify averaging conventions and reproduce all metrics from held-out predictions before citing the scores.
-
-*See PDF page 9 onward.*
-
-### 28. [Survey of large vision–language models](<../01_papers/The Paradigm Shift A Comprehensive Survey on Large Vision Language Models for Multimodal Fake News Detection ( etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf>)
-
-**Finding** · The survey distinguishes methods that freeze model parameters from those that tune them. It identifies hallucination and weak grounding as risks even when classification is accurate.
-
-**Authors’ future work** · Measure hallucinations and support for decisions, retrieve relevant background knowledge and check consistency between text and images.
-
-*See PDF page 31 onward.*
+Reference [24] is the [Kaggle news dataset](https://www.kaggle.com/datasets/mahdikhodarahimi/persian-fake-news-dataset). The original row totals, exclusions and fold results in the manuscript come from the project files.

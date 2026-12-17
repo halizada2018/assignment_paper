@@ -141,71 +141,84 @@ and~\ref{tab:latency}).
 
 \subsection{What evidence does each task require?}
 
-A reader who finds five articles endorsing a claim might reasonably ask
-whether the five outlets checked it independently. If each copied the
-same report, counting endorsements would exaggerate the evidence.
-Hardalov et al.\ review how stance detection can contribute to the study
-of misinformation \cite{survey}. In our setting it can help identify
-which articles support a claim, but the text alone may say little about
-the independence of those sources.
+Hardalov et al.\ distinguish two uses of stance detection in fact-checking.
+Some studies frame verification itself as a stance task. Others use the
+position expressed in a text as one input to a wider investigation
+\cite[Sec.~3, Fig.~1]{survey}. Our use is closer to the second. If five
+outlets repeat a single endorsement, their articles may all agree with
+the claim. The five labels alone cannot tell us how many outlets checked
+the evidence independently.
 
-FEVER makes the role of evidence explicit by asking systems to determine
-whether a claim is supported, refuted or lacks sufficient evidence in a
-reference collection \cite{fever}. In Persian, ParsFEVER includes nearly
-23,000 manually annotated claims, with more than 65\% requiring multiple
-sources of evidence \cite{parsfever}. That requirement creates a retrieval
-problem even before a model compares the claim with the retrieved passages.
-In our stance setting the article is supplied. An Unrelated prediction
-describes that particular article and leaves open whether decisive evidence
-exists elsewhere.
+In FEVER, annotators judge claims against Wikipedia and record evidence
+for supported and refuted claims. A third label covers cases with
+insufficient information \cite[p.~809]{fever}. Zarharan et al.\ collected
+22,906 claims for the Persian counterpart, ParsFEVER, and report that
+over 65\% required evidence from multiple documents \cite[p.~99]{parsfever}.
+After filtering, the three class totals in their Table~4 sum to 21,021
+instances \cite[p.~103]{parsfever}. These counts describe different stages
+of data preparation. In our stance task the article is already available.
+An \emph{Unrelated} label concerns that article alone and leaves open
+whether decisive evidence exists elsewhere.
 
-A further line of research uses information about how a story circulates.
-FakeNewsNet organizes text together with social and temporal information
-\cite{shu}. Such information can help distinguish independent reports from
-repeated dissemination, but it may be unavailable when a story first
-appears. Our comparison uses only the supplied text fields. The overlap
-audit addresses repeated wording observable in those fields and cannot
-reconstruct dissemination histories.
+FakeNewsNet combines news content with social context and information
+about when and where stories circulate \cite[p.~171]{shu}. We have no
+comparable record of how a story spread. Our overlap audit can identify
+shared wording, but it cannot establish which outlet first reported a
+story or whether another outlet independently checked it.
 
 \subsection{Persian news classification and claim-relative stance}
 
-Samadi et al.\ studied how word and document representations support
-Persian news classification, including a convolutional layer over BERT
-representations \cite{samadi2021}. ParsBERT provides a Persian pretrained
-encoder that can be adapted to this task \cite{farahani2020}. An article's
-veracity label and its position toward a claim answer different questions.
-For example, an article may accurately report evidence against a false claim
-and therefore receive a \emph{Disagree} stance label.
+Samadi et al.\ compare two ways of using BERT for Persian news
+classification. One classifier uses a pooled representation of the text.
+The other applies convolution to token representations
+\cite[PDF pp.~1--2]{samadi2021}. Farahani et al.\ describe ParsBERT, a
+monolingual Persian encoder evaluated on sentiment analysis, text
+classification and named entity recognition \cite[Abstract]{farahani2020}.
+Our experiments ask how the encoder performs when the target of a
+stance judgment changes across folds.
 
-Zarharan et al.\ annotated Persian headlines and articles relative to claims
-\cite{zarharan2019}. Their later FarExStance resource includes explanations
-for stances expressed in news and social media \cite{farex}. We use the
-article-to-claim annotations from the earlier resource. They let us compare
-articles about the same claim, but they do not supply gold explanations for
-our predictions. Work on the Fake News Challenge also examines relations
-between texts, with a headline playing the role of the target \cite{fnc}.
-Differences in target construction and label frequencies limit comparisons
-of aggregate scores across these tasks.
+The choice of target matters even within a single article. A headline
+might quote a claim that the body later challenges. Zarharan et al.\
+annotated three relationships separately, comparing the article with
+the claim, the headline with the claim, and the article with its headline.
+They also recorded a separate assessment of claim veracity
+\cite[PDF p.~3]{zarharan2019}. We use only the article's stance toward
+the supplied claim.
 
-A headline can quote a claim that the article later challenges. Comparing
-the headline with the body then asks whether the two texts agree. Comparing
-the body with a separately supplied claim asks what position the article
-takes. We use the latter annotation throughout. The explanations in
-FarExStance \cite{farex} suggest a useful extension for cases like this
-one, where the passage that justifies the label may appear well below
-the headline.
+The Persian study asked annotators to find at least one unrelated
+article for each claim \cite[PDF p.~3]{zarharan2019}. That instruction
+helps explain why relevance deserves separate attention in this
+collection. The authors report 0.583 macro-F1 for article--claim stance
+in Table~6 and propose exploring BERT in future work
+\cite[PDF pp.~6--7]{zarharan2019}. We treat their score as background.
+Their table does not establish performance on our cleaned records and
+saved folds.
+
+FarExStance extends Persian stance annotation to include extractive
+explanations for news articles and social media posts
+\cite[p.~10125]{farex}. Such annotations could help determine whether
+the model located the denial in the body of a story. Our data let us
+check the predicted position, but we have no annotated evidence spans
+against which to test that explanation. In the Fake News Challenge,
+the headline itself serves as the target for the article body
+\cite[p.~1859]{fnc}.
 
 \subsection{Lexical features, neural encoders and ensembles}
 
-Gravanis et al.\ benchmarked linguistic cues across five corpora and found
-several classical classifiers competitive with one another \cite{gravanis}.
-We use word and character TF--IDF features to measure how much of the
-classification task can be solved with lexical cues alone.
-FakeNET combines convolutional and recurrent layers with feature reduction
-for headline--body stance detection \cite{fakenet}. Asiri and Shoaib used
-BERT embeddings and a bidirectional LSTM for Arabic posts \cite{asiri}.
-These architectures motivate testing local patterns and sequence context
-in Persian, where their relative value must be measured separately.
+Across five news datasets, Gravanis et al.\ found that AdaBoost,
+bagging and support vector machines ranked closely in their comparison
+of linguistic features \cite[pp.~211--212]{gravanis}. We use word
+and character TF--IDF with logistic regression as our lexical baseline.
+This choice lets us remove either field while keeping the classifier
+and feature extraction procedure fixed.
+
+Aljrees et al.\ evaluated a CNN--LSTM called FakeNET with principal
+component analysis and chi-square feature selection on headline--body
+stance data \cite[Abstract]{fakenet}. Asiri and Shoaib used AraBERT
+features with a bidirectional LSTM to classify Arabic posts on X
+\cite[p.~189372]{asiri}. Our CNN--BiLSTM learns embeddings from the
+training texts in each fold. Its results therefore address a different
+question from the Arabic study, which starts with pretrained features.
 
 The underlying representations imply different ways of combining the two
 inputs. In a linear model, a frequent denial phrase can increase the score
@@ -213,58 +226,59 @@ of Disagree across many claims. Word and character features also preserve
 fragments of names and recurring expressions. With concatenation there is
 no explicit operation to decide whether a denial concerns the supplied
 claim. In contrast, the bidirectional attention mechanism in BERT allows a
-token's representation to depend on tokens from both fields \cite{bert}.
+token's representation to depend on tokens from both fields \cite[Sec.~3.2]{bert}.
 ParsBERT adapts this architecture to Persian \cite{farahani2020}. Whether
 this capacity helps with infrequent labels depends in part on which
 passages survive tokenization and truncation.
 
-The comparison with a recurrent network addresses a separate issue.
-Convolution can identify short expressions and a recurrent layer can
-combine them in sequence. Learning those expressions from the task data
-places a greater burden on the available examples than starting from a
-pretrained encoder. A performance difference between these systems thus
-combines the effects of architecture, pretraining and input length.
+A comparison of our two networks also changes the amount of pretraining
+and the length of text each model can read. We cannot attribute a
+difference in performance to the recurrent layer alone.
 
-DRES selects representations and classifier ensembles according to the
-difficulty of each example \cite{dres}. We use a fixed probability average
-to isolate a simpler question. When claims or article families are held out,
-do the two networks still correct one another's mistakes often enough to
-improve macro-F1? Comparing the average with both networks on identical
-rows allows an ensemble loss to be observed as readily as a gain.
+Farhangian et al.\ estimate how difficult each article is to classify
+under several text representations. Their DRES method uses these estimates
+to select a representation and an ensemble for each example
+\cite[p.~20023]{dres}. We give each of our two networks the same weight
+on every article. Our experiment tests whether this fixed rule corrects
+enough errors to improve macro-F1. It does not evaluate dynamic selection.
 
 \subsection{Overlap, label leakage and domain transfer}
 
-Lee et al.\ documented overlap between training and evaluation text in
-language modeling and showed that deduplication reduced it \cite{dedup}.
-A separate mechanism arises when a feature encodes the target itself.
-Bucos found that a statement's verdict could enter its own speaker
-credibility statistics in LIAR2 \cite{bucos}. A recurring claim need not
-reveal its label because different articles can take different positions.
-Its frequency alone cannot establish that a classifier benefits from seeing it.
+Lee et al.\ found that deduplicating language-model corpora reduced
+overlap between training and evaluation text \cite[p.~8424]{dedup}.
+Bucos identified a different problem in LIAR and LIAR2. Aggregating
+speaker histories before splitting can import information across
+partitions, and counting the current statement in its own history can
+expose its verdict \cite[p.~136038]{bucos}. In our setting, two articles
+about the same claim can have opposite labels. We measure exposure to
+related text without assuming that it reveals the answer.
 
-Dell'Oglio et al.\ observed a marked decline for fine-tuned transformers
-when testing across datasets \cite{delloglio}. Yelmen found that the
-contribution of decision thresholds to transfer losses varied with transfer
-direction \cite{yelmen2026}. Our comparison keeps each corpus and decision
-rule fixed while varying fold membership. This design tests generalization
-to held-out groups within each corpus. Transfer to a new publisher, time
-period or domain would require separate evidence.
+Moving between collections raises a separate question. In the English
+benchmark of Dell'Oglio et al., the median F1 for BERT fell from 0.805
+within datasets to 0.510 across datasets. For DeBERTa the corresponding
+values were 0.865 and 0.535 \cite[preprint, Table~13]{delloglio}.
+Yelmen found that adjusting decision thresholds using cross-fitting
+raised macro-F1 by 0.315 when transferring from PolitiFact to GossipCop
+and by 0.003 in the reverse direction \cite[PDF p.~19]{yelmen2026}.
+These results use a 0--1 scale. We keep the corpus and decision rule
+fixed and vary fold membership, so our scores cannot establish how well
+a model would transfer to another collection.
 
 \subsection{What counts as an unseen example?}
 
 Zhou et al.\ showed that correlations between websites and class labels
 can support unreliable-news predictions and that performance fell when
-websites were disjoint across partitions \cite{sites}. Two completely
+websites were disjoint across partitions \cite[pp.~2482--2483]{sites}. Two completely
 different articles may share editorial conventions that reveal the source.
 A text similarity filter can miss that association. Verhoeven et al.\
 separate generalization across time, events, topics, publishers, political
-bias and misinformation types \cite{yesterday}. These dimensions clarify
+bias and misinformation types \cite[p.~619]{yesterday}. These dimensions clarify
 the scope of a grouped evaluation. Holding out copies of an article
 addresses one route to familiarity, while publisher-specific language and
 the chronology of the underlying event may remain shared.
 
 For stance, Allaway and McKeown study generalization to unseen topics
-using the VAST dataset \cite{vast}. A held-out claim imposes a narrower
+using the VAST dataset \cite[pp.~8913--8914]{vast}. A held-out claim imposes a narrower
 condition. Two claims might concern the same institution and differ only
 in the date of a proposed closure. They can belong to separate components
 in our protocol even if recognizing the institution helps with both.
@@ -273,18 +287,16 @@ normalized claim key. We make no assumption of topic independence.
 
 \subsection{Metrics and diagnostic comparisons}
 
-Analyses of the Fake News Challenge illustrate how class imbalance and
-the scoring rule affect comparisons among stance systems \cite{fnc}.
-The distinction between related and unrelated documents can reward a
-system even when it rarely recognizes disagreement. Macro-F1 gives the
-rare classes the same weight as the common ones, but it aggregates their
-errors across targets. A system could recognize agreement on one set of
-claims and disagreement on another without ever getting both right for
-the same claim.
+Hanselowski et al.\ found that the Fake News Challenge scoring rule
+favored the majority class. Switching to macro-F1 changed the system
+ranking \cite[pp.~1859, 1862]{fnc}. Giving each class equal weight
+still leaves a question about individual claims. A classifier could
+recognize agreement on one set of claims and disagreement on another
+without ever getting both right for the same claim.
 
 Gardner et al.\ use carefully edited contrast sets to probe whether a model
 changes its prediction in response to a meaningful change in an example
-\cite{contrast}. We draw on the idea of evaluating linked decisions. In
+\cite[p.~1307]{contrast}. We draw on the idea of evaluating linked decisions. In
 our data, two naturally occurring articles can differ in source, length,
 vocabulary and evidence. Fixing the claim removes one source of variation,
 but the article differences prevent attribution to any single cue. We
@@ -295,7 +307,7 @@ a measure of joint success on observed examples.
 
 A model can exploit regularities in one input of a paired task.
 Gururangan et al.\ illustrated this with hypothesis-only classifiers in
-natural language inference \cite{artifacts}. We adapt that diagnostic to
+natural language inference \cite[p.~107]{artifacts}. We adapt that diagnostic to
 Persian stance detection by training claim-only and article-only classifiers.
 We also ask a complementary question that aggregate scores cannot answer
 directly. When two articles address the same unfamiliar claim and have
@@ -311,7 +323,7 @@ encountered much the same wording during training.
 
 The Persian stance collection \cite{zarharan2019} lets us examine both
 possibilities because several articles often address a single claim.
-We keep those articles together during evaluation, then compare the
+For the paired analysis we keep each claim in one fold and compare the
 model's decisions on each combination of labels. The news collection
 offers a separate check on sensitivity to repeated text. The two corpora
 differ in content and annotation, so we cannot attribute the difference
@@ -338,7 +350,10 @@ and opposite labels. We retained both in one group without adjudicating
 their truth. The final sample contains 1,688 true and 1,311 false labels.
 
 \paragraph{Stance.}
-The article-to-claim file \cite{zarharan2019} contained 1,997 rows. We removed
+Zarharan et al.\ report 534 claims and 2,124 articles in the collection
+\cite[Table~7]{zarharan2019}. We counted 1,997 data rows in the
+released \texttt{ArticleToClaim.csv} used here. The published summary does not explain the full difference
+between these counts. We removed
 seven redundant copies and excluded both records of one identical input
 labeled \emph{Agree} and \emph{Discuss}. The remaining 1,988 rows span
 532 claims, with 136 Agree, 206 Disagree, 1,060 Discuss and 586 Unrelated.
@@ -433,7 +448,8 @@ comparison is exploratory. Unweighted stance ablations used only the
 normalized claim key or only the article body.
 
 \paragraph{ParsBERT.}
-We used the uncased Persian base model \cite{farahani2020} with paired
+For ParsBERT \cite{farahani2020}, we used the checkpoint
+\texttt{HooshvareLab/bert-fa-base-uncased} with paired
 inputs and longest-first truncation to 64 tokens including special tokens.
 We cached outputs of the fixed embeddings and first 11 transformer blocks in
 evaluation mode. Each fit started from the original final block and a fresh
@@ -1051,7 +1067,17 @@ need not be the best choice for both teams.
 \clearpage
 \begingroup
 \small
+\renewcommand{\refname}{References}
+\begingroup
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \originalbibliography{#1}%
+  \item[]\hspace{-\leftmargin}\parbox{\dimexpr\linewidth+\leftmargin\relax}{\itshape
+  Page ranges follow the original journal or conference volume. For example,
+  the 19 pages of the survey in reference~[1] run from 1259 to 1277.
+  Article numbers identify publications within a journal.}}
 \bibliographystyle{unsrt}
 \bibliography{references}
+\endgroup
 \endgroup
 \end{document}

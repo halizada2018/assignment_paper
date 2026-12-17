@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  16 DEC 2026 04:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  16 DEC 2026 14:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -362,63 +362,63 @@ Package pdftex.def Info: mohe.jpg  used on input line 51.
 Files/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./aiiu.jpg> <./mohe.jpg>]
 Package hyperref Info: Option `pageanchor' set `true' on input line 52.
  [1] [2] [3]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
+55.
+ (C:\Program Files\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3
-53.
- (C:\Program Files\MiKTeX\tex/latex/lm\ot1lmr.fd
+68.
+
+(C:\Program Files\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3
-53.
+68.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-353.
+368.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-353.
+368.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 353.
+(Font)              <9> on input line 368.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 353.
+(Font)              <6> on input line 368.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 353.
+(Font)              <5> on input line 368.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 375.
+(Font)              <10> on input line 390.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 375.
+(Font)              <7> on input line 390.
  [4{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Program Files/
 MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Program Files/MiKTeX/fonts/enc/dvip
 s/lm/lm-rm.enc}] [5] [6{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathex.en
 c}]
-<../results/figures/ensemble_comparison.png, id=282, 794.97pt x 332.442pt>
+<../results/figures/ensemble_comparison.png, id=285, 794.97pt x 332.442pt>
 File: ../results/figures/ensemble_comparison.png Graphic file (type png)
 <use ../results/figures/ensemble_comparison.png>
 Package pdftex.def Info: ../results/figures/ensemble_comparison.png  used on in
-put line 583.
+put line 599.
 (pdftex.def)             Requested size: 389.55266pt x 162.90814pt.
  [7
 
  <../results/figures/ensemble_comparison.png>] [8] [9] [10] [11] [12] [13
 
-] (main.bbl
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 9
-.
-
-(C:\Program Files\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [14
+] (main.bbl [14
 
 ]
-Underfull \hbox (badness 2582) in paragraph at lines 177--182
+Underfull \hbox (badness 2582) in paragraph at lines 190--195
 []\T1/lmr/m/n/9 mahdikhodarahimi.  Per-sian fake news dataset.  Kag-gle.  []$\T
 1/lmtt/m/n/9 https : / / www . kaggle . com / datasets /
  []
@@ -432,13 +432,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: B7A5DE46D2544FD4D32F57A15E32B35B;8147.
  ) 
 Here is how much of TeX's memory you used:
- 9618 strings out of 467683
- 148459 string characters out of 5424781
+ 9621 strings out of 467683
+ 148502 string characters out of 5424781
  581243 words of memory out of 5000000
- 38458 multiletter control sequences out of 15000+600000
- 706256 words of font info for 77 fonts, out of 8000000 for 9000
+ 38460 multiletter control sequences out of 15000+600000
+ 706575 words of font info for 78 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,9n,79p,433b,608s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,433b,637s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Program Files/M
 iKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/pub
 lic/lm/lmbx9.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/
@@ -452,10 +452,11 @@ eX/fonts/type1/public/lm/lmr9.pfb><C:/Program Files/MiKTeX/fonts/type1/public/l
 m/lmri10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmri9.pfb><C:/Progr
 am Files/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Program Files/MiKTeX/fonts
 /type1/public/lm/lmsy7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy9
-.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
-Output written on main.pdf (16 pages, 629473 bytes).
+.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Program File
+s/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
+Output written on main.pdf (16 pages, 659690 bytes).
 PDF statistics:
- 486 PDF objects out of 1000 (max. 8388607)
+ 500 PDF objects out of 1000 (max. 8388607)
  100 named destinations out of 1000 (max. 500000)
  312 words of extra memory for PDF output out of 10000 (max. 10000000)
 

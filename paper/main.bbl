@@ -35,15 +35,16 @@ Mohammadreza Samadi, Maryam Mousavian, and Saeedeh Momtazi.
 \newblock Persian fake news detection: Neural representation and classification
   at word and text levels.
 \newblock {\em ACM Transactions on Asian and Low-Resource Language Information
-  Processing}, 21(1):10:1--10:11, 2022.
-\newblock \url{https://doi.org/10.1145/3472620}.
+  Processing}, 21(1), 2021.
+\newblock Article 10, 11 pages. \url{https://doi.org/10.1145/3472620}.
 
 \bibitem{farahani2020}
 Mehrdad Farahani, Mohammad Gharachorloo, Marzieh Farahani, and Mohammad
   Manthouri.
-\newblock {ParsBERT}: Transformer-based model for persian language
+\newblock {ParsBERT}: Transformer-based model for {Persian} language
   understanding, 2020.
-\newblock arXiv:2005.12515. \url{https://arxiv.org/abs/2005.12515}.
+\newblock arXiv:2005.12515v2, 10 pages.
+  \url{https://arxiv.org/abs/2005.12515v2}.
 
 \bibitem{zarharan2019}
 Majid Zarharan, Samane Ahangar, Fatemeh~Sadat Rezvaninejad, Mahdi {Lotfi
@@ -52,8 +53,11 @@ Majid Zarharan, Samane Ahangar, Fatemeh~Sadat Rezvaninejad, Mahdi {Lotfi
 \newblock Persian stance classification dataset.
 \newblock In {\em Proceedings of the Conference on Truth and Trust Online},
   2019.
-\newblock
-  \url{https://truthandtrustonline.com/wp-content/uploads/2019/10/paper_30.pdf}.
+\newblock PDF pages 1--7.
+  \href{https://web.archive.org/web/20240812020529id_/https://truthandtrustonline.com/wp-content/uploads/2019/10/paper_30.pdf}{\underline{Archived
+  conference paper}}.
+  \href{https://github.com/Zarharan/PersianStanceDetection}{\underline{Dataset
+  repository}}.
 
 \bibitem{farex}
 Majid Zarharan, Maryam Hashemi, Malika Behroozrazegh, Sauleh Eetemadi,
@@ -77,26 +81,28 @@ Georgios Gravanis, Athena Vakali, Konstantinos Diamantaras, and Panagiotis
   Karadais.
 \newblock Behind the cues: A benchmarking study for fake news detection.
 \newblock {\em Expert Systems with Applications}, 128:201--213, 2019.
+\newblock \url{https://doi.org/10.1016/j.eswa.2019.03.036}.
 
 \bibitem{fakenet}
 Turki Aljrees, Xiaochun Cheng, Mian~Muhammad Ahmed, Muhammad Umer, Rizwan
   Majeed, Khaled Alnowaiser, Nihal Abuzinadah, and Imran Ashraf.
 \newblock Fake news stance detection using selective features and {FakeNET}.
-\newblock {\em PLOS ONE}, 18(7):e0287298, 2023.
-\newblock \url{https://doi.org/10.1371/journal.pone.0287298}.
+\newblock {\em PLOS ONE}, 18(7), 2023.
+\newblock Article e0287298, 18 pages.
+  \url{https://doi.org/10.1371/journal.pone.0287298}.
 
 \bibitem{asiri}
 Hanan~A. Asiri and Muhammad Shoaib.
 \newblock Arabic fake news detection on {X}({Twitter}) using {Bi-LSTM}
   algorithm and {BERT} embedding.
-\newblock {\em IEEE Access}, 2025.
+\newblock {\em IEEE Access}, 13:189372--189386, 2025.
 \newblock \url{https://doi.org/10.1109/ACCESS.2025.3628530}.
 
 \bibitem{bert}
 Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
 \newblock {BERT}: Pre-training of deep bidirectional transformers for language
   understanding.
-\newblock In {\em Proceedings of NAACL-HLT}, 2019.
+\newblock In {\em Proceedings of NAACL-HLT}, pages 4171--4186, 2019.
 \newblock \url{https://aclanthology.org/N19-1423/}.
 
 \bibitem{dres}
@@ -106,6 +112,7 @@ Faramarz Farhangian, Leandro~A. Ensina, George D.~C. Cavalcanti, and Rafael
   selection.
 \newblock In {\em Proceedings of the 2025 Conference on Empirical Methods in
   Natural Language Processing}, pages 20023--20041, 2025.
+\newblock \url{https://aclanthology.org/2025.emnlp-main.1013/}.
 
 \bibitem{dedup}
 Katherine Lee, Daphne Ippolito, Andrew Nystrom, Chiyuan Zhang, Douglas Eck,
@@ -119,7 +126,7 @@ Katherine Lee, Daphne Ippolito, Andrew Nystrom, Chiyuan Zhang, Douglas Eck,
 Marian Bucos.
 \newblock Data leakage in speaker credibility features: A systematic analysis
   and correction for the {LIAR2} fake news benchmark.
-\newblock {\em IEEE Access}, 2026.
+\newblock {\em IEEE Access}, 14:136038--136052, 2026.
 \newblock \url{https://doi.org/10.1109/ACCESS.2026.3730178}.
 
 \bibitem{delloglio}
@@ -127,15 +134,16 @@ Pietro Dell'Oglio, Alessandro Bondielli, Francesco Marcelloni, and Lucia~C.
   Passaro.
 \newblock An experimental comparison of the most popular approaches to fake
   news detection.
-\newblock {\em Information Sciences}, 2026.
-\newblock \url{https://doi.org/10.1016/j.ins.2026.123407}.
+\newblock {\em Information Sciences}, 745, 2026.
+\newblock Article 123407. \url{https://doi.org/10.1016/j.ins.2026.123407}.
+  Preprint: \url{https://arxiv.org/abs/2603.25501v1}.
 
 \bibitem{yelmen2026}
 Ilkay Yelmen.
 \newblock Decision-threshold misalignment in cross-domain fake news detection:
   An evaluation of transformer encoders.
-\newblock {\em Applied Sciences}, 16(21):11026, 2026.
-\newblock \url{https://doi.org/10.3390/app162111026}.
+\newblock {\em Applied Sciences}, 16(21), 2026.
+\newblock Article 11026, 27 pages. \url{https://doi.org/10.3390/app162111026}.
 
 \bibitem{sites}
 Xiang Zhou, Heba Elfardy, Christos Christodoulopoulos, Thomas Butler, and Mohit
@@ -159,10 +167,15 @@ Emily Allaway and Kathleen McKeown.
 \newblock \url{https://aclanthology.org/2020.emnlp-main.717/}.
 
 \bibitem{contrast}
-Matt Gardner et~al.
+Matt Gardner, Yoav Artzi, Victoria Basmova, Jonathan Berant, Ben Bogin, Sihao
+  Chen, Pradeep Dasigi, Dheeru Dua, Yanai Elazar, Ananth Gottumukkala, Nitish
+  Gupta, Hanna Hajishirzi, Gabriel Ilharco, Daniel Khashabi, Kevin Lin,
+  Jiangming Liu, Nelson~F. Liu, Phoebe Mulcaire, Qiang Ning, Sameer Singh,
+  Noah~A. Smith, Sanjay Subramanian, Reut Tsarfaty, Eric Wallace, Ally Zhang,
+  and Ben Zhou.
 \newblock Evaluating models' local decision boundaries via contrast sets.
 \newblock In {\em Findings of the Association for Computational Linguistics:
-  EMNLP}, 2020.
+  EMNLP}, pages 1307--1323, 2020.
 \newblock \url{https://aclanthology.org/2020.findings-emnlp.117/}.
 
 \bibitem{artifacts}

@@ -7,42 +7,42 @@ Reallocating 'name_of_file' (item size: 1) to 11 items.
 Database file #1: references.bib
 You've used 24 entries,
             1791 wiz_defined-function locations,
-            591 strings with 9766 characters,
-and the built_in function-call counts, 7483 in all, are:
-= -- 672
-> -- 351
-< -- 10
-+ -- 126
-- -- 102
-* -- 463
-:= -- 1098
-add.period$ -- 93
+            597 strings with 10707 characters,
+and the built_in function-call counts, 8292 in all, are:
+= -- 744
+> -- 423
+< -- 12
++ -- 150
+- -- 126
+* -- 544
+:= -- 1218
+add.period$ -- 95
 call.type$ -- 24
 change.case$ -- 24
 chr.to.int$ -- 0
 cite$ -- 24
-duplicate$ -- 350
-empty$ -- 704
-format.name$ -- 102
-if$ -- 1731
+duplicate$ -- 371
+empty$ -- 737
+format.name$ -- 126
+if$ -- 1906
 int.to.chr$ -- 0
 int.to.str$ -- 24
 missing$ -- 22
-newline$ -- 144
+newline$ -- 146
 num.names$ -- 24
-pop$ -- 90
+pop$ -- 80
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 227
+skip$ -- 262
 stack$ -- 0
-substring$ -- 535
-swap$ -- 143
-text.length$ -- 10
+substring$ -- 628
+swap$ -- 165
+text.length$ -- 12
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 64
+while$ -- 70
 width$ -- 26
-write$ -- 299
+write$ -- 308
