@@ -76,3 +76,9 @@ bibtex main
 pdflatex main
 pdflatex main
 ```
+
+## Research defense
+
+Open the [16-slide PowerPoint](presentation/Research-Defense.pptx) in Presenter View or use the [rehearsal notes](presentation/Defense-Notes.md). The [demonstration guide](results/demo/presenter_guide.md) covers the live example and common questions.
+
+Slides 11–13 explain the model rankings, [confidence intervals](results/figures/stance_uncertainty.png) and [matched claims](results/tables/stance_matched_claims.csv). Run `python notebooks/stance_uncertainty.py` from the project root to recompute the statistics from saved predictions without retraining.

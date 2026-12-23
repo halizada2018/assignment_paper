@@ -1,0 +1,9 @@
+/.chart-data-bp30p1/
+/.deck/.chart-data-*/
+/.deck/out/
+/.deck/validation-*.json
+/.deck/error-log
+/.deck/original.pptx
+/.deck/notes.md
+/.deck/updated-draft.pptx*
+/.deck/updated*.png

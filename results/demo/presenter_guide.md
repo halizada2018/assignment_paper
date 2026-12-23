@@ -19,8 +19,8 @@ is a record of the run. Use the original notebook for live changes.
 
 “Suppose a fact-checker receives an article about a claim they have never
 encountered. How well does an evaluation on familiar claims predict performance?”
-Explain that 1,925 of 1,988 random stance test rows shared a component with
-training. Grouped folds had zero overlap for the recorded links. A group can
+Explain that 1,925 of 1,988 random stance test rows repeated a normalized claim
+from training. Only 63 had unseen claims. Grouped folds had zero overlap for the recorded links. A group can
 also reflect a shared article body. Near-duplicate review was partly automated.
 
 ## 2–4 minutes · News labels
@@ -58,11 +58,21 @@ come from separate held-out predictions across all five folds.
 
 For each claim, consider two articles taking different positions. Count a
 success only if both are classified correctly. Average over claims equally.
-Weighted TF-IDF scored 35.41% versus 33.46% for ParsBERT. Only 17 claims
+Across 436 claims, weighted TF-IDF scored 35.41% versus 33.46% for ParsBERT.
+The 95% interval for ParsBERT minus weighted TF-IDF spans zero (−6.23 to
++2.33 points), so the comparison has no clear winner.
+
+Hold the same 149 claims fixed. ParsBERT led by 7.64 points on 846 pairs.
+On the 421 pairs where both articles were relevant, the lead reached 14.89
+points. Both models scored lower. The lead grew by 7.24 points using unrounded
+scores (95% interval +3.80 to +11.02). Only 17 claims
 provided direct Agree–Disagree contrasts, so those results are exploratory.
 Close by asking what evidence a reviewer would need before trusting a prediction.
 
 ## Questions
+
+- **Did ParsBERT improve by 10.55 points?** Its own score rose by 0.28. Its margin over weighted TF-IDF moved from −5.28 to +5.27. The shift was +10.55 points (95% interval +6.41 to +14.52).
+- **Where did the intervals come from?** We sampled whole groups with replacement 10,000 times. Each comparison used the same sampled groups for both models. We kept the middle 95% of the differences. This measures variation across groups with fixed predictions. It cannot show what retraining with other seeds would do.
 
 - **Why macro-F1?** Each class contributes equally even though Discuss accounts for over half the stance data.
 - **Did the ensemble help?** It improved on CNN–BiLSTM but fell behind the strongest individual model in every matched fold.
