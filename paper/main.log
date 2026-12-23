@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  23 DEC 2026 11:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.20)  23 DEC 2026 13:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -363,62 +363,62 @@ Files/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./aiiu.jpg> <./mohe.jpg>]
 Package hyperref Info: Option `pageanchor' set `true' on input line 52.
  [1] [2] [3]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
-56.
+50.
  (C:\Program Files\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3
-69.
+63.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3
-69.
+63.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-369.
+363.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-369.
+363.
 
 (C:\Program Files\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 369.
+(Font)              <9> on input line 363.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 369.
+(Font)              <6> on input line 363.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 369.
+(Font)              <5> on input line 363.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 391.
+(Font)              <10> on input line 385.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 391.
+(Font)              <7> on input line 385.
  [4{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Program Files/
 MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Program Files/MiKTeX/fonts/enc/dvip
 s/lm/lm-rm.enc}] [5] [6{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathex.en
 c}] [7]
-<../results/figures/ensemble_comparison.png, id=307, 794.97pt x 332.442pt>
+<../results/figures/ensemble_comparison.png, id=304, 794.97pt x 332.442pt>
 File: ../results/figures/ensemble_comparison.png Graphic file (type png)
 <use ../results/figures/ensemble_comparison.png>
 Package pdftex.def Info: ../results/figures/ensemble_comparison.png  used on in
-put line 666.
+put line 661.
 (pdftex.def)             Requested size: 389.55266pt x 162.90814pt.
  [8
 
  <../results/figures/ensemble_comparison.png>] [9] [10] [11]
-<../results/figures/stance_uncertainty.png, id=340, 585.68813pt x 277.93837pt>
+<../results/figures/stance_uncertainty.png, id=338, 585.68813pt x 277.93837pt>
 File: ../results/figures/stance_uncertainty.png Graphic file (type png)
 <use ../results/figures/stance_uncertainty.png>
 Package pdftex.def Info: ../results/figures/stance_uncertainty.png  used on inp
-ut line 923.
+ut line 918.
 (pdftex.def)             Requested size: 434.85222pt x 206.36668pt.
  [12
 
@@ -438,7 +438,7 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-04-28>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 875A79F66110D22A27208FCFA05B37BA;9326.
+(rerunfilecheck)             Checksum: 12E3031BF9E4C4419786A8D821DFE2B1;9158.
  ) 
 Here is how much of TeX's memory you used:
  9646 strings out of 467683
@@ -463,9 +463,9 @@ am Files/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Program Files/MiKTeX/fonts
 /type1/public/lm/lmsy7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy9
 .pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Program File
 s/MiKTeX/fonts/type1/public/lm/lmtt9.pfb>
-Output written on main.pdf (18 pages, 749188 bytes).
+Output written on main.pdf (18 pages, 747659 bytes).
 PDF statistics:
- 539 PDF objects out of 1000 (max. 8388607)
+ 538 PDF objects out of 1000 (max. 8388607)
  109 named destinations out of 1000 (max. 500000)
  349 words of extra memory for PDF output out of 10000 (max. 10000000)
 

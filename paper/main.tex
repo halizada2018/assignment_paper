@@ -52,30 +52,30 @@
 \hypersetup{pageanchor=true}
 
 \begin{abstract}
-How well can a Persian stance classifier recognize a denial when it has
-never seen the claim before? A random split of our data gives little
-evidence on this question. Of 1,988 article--claim pairs, 96.83\% shared
-a claim or a linked article with the training set. The corresponding
-figure for 2,999 news records was 8.04\%. We compared five-fold
-cross-validation by row with a second evaluation that kept each group
-of related records in one fold. On stance detection, class-weighted
-TF--IDF logistic regression led under random splitting but fell from
-57.97 to 47.71 macro-F1 points under grouping. ParsBERT scored 52.69
-and 52.97, respectively, taking the lead on unfamiliar claims. Weighted
-logistic regression led both news evaluations, scoring 83.92 on grouped
-folds. On both tasks, the strongest individual model outperformed
-the average of the ParsBERT and CNN--BiLSTM class probabilities.
+In a random five-fold evaluation of Persian stance detection, only 63
+of 1,988 test records concerned a claim absent from training. We asked
+whether the same classifier would lead if every test claim were new.
+We kept articles about each claim together and linked groups that shared
+duplicate or similar articles. Class-weighted TF--IDF logistic regression
+fell from 57.97 to 47.71 macro-F1 points, while ParsBERT moved from
+52.69 to 52.97. Weighted TF--IDF led in every random fold and ParsBERT in every grouped
+fold. ParsBERT's
+margin over weighted TF--IDF shifted by 10.55 points (95\% paired
+bootstrap interval 6.41 to 14.52, conditional on the saved predictions).
+In a separate collection of 2,999 news articles, only 8.04\% of randomly
+held-out records shared an article group with training. Weighted TF--IDF
+led under both splits, scoring 83.92 on grouped folds. On neither task
+did averaging the predictions of ParsBERT and CNN--BiLSTM improve on
+the best individual classifier.
 
-The leading stance model won all five folds under each respective
-protocol. The change in ParsBERT's margin over weighted TF--IDF was
-10.55 macro-F1 points (95\% component bootstrap interval 6.41 to 14.52,
-conditional on the saved predictions). We also tested whether each model
-correctly labeled two articles expressing different positions on the same
-claim. Across 436 claims, the difference in joint success was uncertain.
-On the 149 claims with contrasting relevant articles, ParsBERT led by
-7.64 points with all pairs included and by 14.89 points when both articles
-had to be relevant. This exploratory comparison shows why an evaluation
-should report which claims qualify as well as which articles enter the score.
+We also asked how often a model correctly labeled two articles taking
+different positions on the same held-out claim. Across 436 claims, we
+found no clear difference between ParsBERT and weighted TF--IDF. Only
+149 claims had two relevant articles with different labels. On those
+same claims, ParsBERT led by 7.64 percentage points when all contrasting
+pairs counted and by 14.89 points when both articles had to be relevant.
+Both models scored lower on relevant pairs. The wider gap arose because
+weighted TF--IDF lost more ground.
 \end{abstract}
 
 \section{Introduction}
@@ -112,31 +112,24 @@ Our experiments address three questions.
     both articles in a pair that expresses different stances?
 \end{enumerate}
 
-\subsection{Contributions to knowledge}
+\subsection{Contributions}
 
-We measured how often test articles had a counterpart in training
-(Table~\ref{tab:audit}) and traced the effect of changing the split down
-to individual predictions (Table~\ref{tab:transitions}). The choice
-of split changed which stance classifier ranked first. By repeating the
-comparison with only the claim or only the article, we found that scores
-fell even when the model had no access to the claim field
-(Table~\ref{tab:main}).
+The two evaluations use the same records. This lets us follow individual
+articles across splits and see which errors disappear and which new ones
+take their place (Tables~\ref{tab:audit} and~\ref{tab:transitions}).
+Even a classifier that reads only the article body loses ground when
+we hold out whole claims (Table~\ref{tab:main}). Removing the claim
+field still leaves the names and phrases that reports of an event may
+share.
 
-Our second contribution is a way to examine the mistake in the library
-example. We pair articles with different labels for the same unfamiliar
-claim and count a success only when the classifier gets both right.
-We give each claim equal weight so that a widely reported story cannot
-dominate the result. Separating these pairs by label reveals how often
-success depends on spotting an unrelated article
-(Tables~\ref{tab:pairs} and~\ref{tab:types}).
-
-Two further findings bear on model selection. Combining the networks
-helped identify discussion but cost the ensemble many correct predictions
-of agreement (Table~\ref{tab:class}). For news, a comparatively inexpensive
-lexical classifier led both evaluations. We report its false alarms and
-missed articles alongside CPU timings so that readers can judge the costs
-of screening a similar collection (Tables~\ref{tab:main}
-and~\ref{tab:latency}).
+The library example also suggests a way to test what an average score
+can hide. We count a pair as correct only if the classifier recognizes
+both positions, and we give each claim equal weight. We then compare
+the same claims twice, first with all contrasting pairs and again with
+only the pairs in which both articles address the claim. Keeping the
+claims fixed lets us separate the effect of excluding unrelated articles
+from the effect of changing which stories enter the comparison
+(Tables~\ref{tab:pairs}, \ref{tab:types} and~\ref{tab:matched}).
 
 \section{Related Work}
 
@@ -314,21 +307,22 @@ We also ask a complementary question that aggregate scores cannot answer
 directly. When two articles address the same unfamiliar claim and have
 different labels, how often does a model classify both correctly?
 
-Work on unseen topics \cite{vast} suggests holding out the target.
-Contrast sets \cite{contrast} suggest examining two decisions together.
-There is a reason to do both. A model might handle an unfamiliar claim
-well whenever one article is obviously irrelevant, yet confuse discussion
-with endorsement as soon as both articles address the issue. Conversely,
-a model that distinguishes two positions on a familiar claim may have
-encountered much the same wording during training.
+Consider a claim covered by three articles. One endorses it, one
+discusses it and the third is unrelated. A classifier can get the
+Discuss--Unrelated pair right even if it misses the endorsement.
+If we exclude unrelated articles, only the Agree--Discuss pair remains.
+For a claim covered by just the last two articles, the same exclusion
+removes the claim altogether.
 
-The Persian stance collection \cite{zarharan2019} lets us examine both
-possibilities because several articles often address a single claim.
-For the paired analysis we keep each claim in one fold and compare the
-model's decisions on each combination of labels. The news collection
-offers a separate check on sensitivity to repeated text. The two corpora
-differ in content and annotation, so we cannot attribute the difference
-between their scores to the presence of a claim field alone.
+This distinction matters when applying ideas from work on unseen
+topics \cite{vast} and contrast sets \cite{contrast} to the Persian
+collection \cite{zarharan2019}. Its articles give us naturally occurring
+contrasts, but the positions represented vary from claim to claim.
+We therefore report which claims qualify for each comparison and
+repeat the analysis on a common set of claims. The news collection
+provides a separate test of sensitivity to repeated wording. Differences
+in content and annotation between the collections prevent us from
+isolating the effect of a claim field by comparing the two tasks.
 
 \section{Data and overlap audit}
 
@@ -390,10 +384,10 @@ within each labeled corpus using character four- and five-gram TF--IDF
 cosine similarity of at least 0.85. The audit vocabulary served only to
 construct groups. For candidate bodies with word trigram sets $A$ and $B$,
 we linked the rows when $|A\cap B|/\min(|A|,|B|)$ reached 0.50.
-This exploratory rule retained 930 news links involving 244 records and
+The two thresholds retained 930 news links involving 244 records and
 182 of 185 stance links. Repeated hyphens explained the three rejected
 stance matches. Inspection targeted conflicts and borderline matches.
-Exhaustive manual review remains incomplete.
+We have yet to review every candidate pair by hand.
 
 We also linked exact bodies in both tasks and identical claim keys in stance.
 Connected components preserved transitive links through removed copies.
@@ -403,11 +397,12 @@ distant paraphrases.
 
 \subsection{Interpreting corpus composition}
 
-True accounts for 56.29\% of the news records. The stance labels are
-more uneven. Discuss accounts for 53.32\% of the articles and Agree for
-just 6.84\%. Always predicting Discuss would give a classifier more than
-50\% accuracy while missing all 342 examples of agreement or disagreement.
-This simple calculation motivated our choice of macro-F1.
+In the news collection, 56.29\% of articles carry the label True.
+The stance labels are more uneven. A classifier that always predicts
+Discuss would be right 53.32\% of the time and miss all 342 cases of
+agreement or disagreement. Agree alone accounts for just 6.84\% of the
+records. We chose macro-F1 so that performance on Agree would count as
+much as performance on Discuss.
 
 The 532 claim keys form only 526 components because article links can
 connect different claims. For example, if a body appears under two claims,
@@ -945,32 +940,37 @@ Relevant, matched claims &149&421&9.06\%&23.95\%&8&43&98\\
 \end{tabular}
 \end{table}
 
-Across 436 claims (430 components), the interval includes zero.
-The small numerical lead for weighted TF--IDF is therefore inconclusive.
-On the matched 149 claims (148 components), ParsBERT already led before
-we excluded any unrelated articles. Removing 425 pairs widened its lead
-by 7.24 points (95\% interval $[3.80,11.02]$, calculated before rounding).
-Both models scored lower under the restriction. Weighted TF--IDF declined
-more. Filtering alone did not reverse the ranking on these same claims.
+Across 436 claims (430 components), ParsBERT trailed weighted TF--IDF
+by 1.95 percentage points. The interval $[-6.23,2.33]$ includes zero,
+so the data are compatible with an advantage for either model.
+
+The last two rows of Table~\ref{tab:matched} show why the choice of
+claims matters. On the 149 claims (148 components) that qualify for both
+comparisons, ParsBERT already led by 7.64 points before we removed any
+pairs. Excluding the 425 pairs with an unrelated article reduced joint
+success from 26.09\% to 23.95\% for ParsBERT and from 18.44\% to 9.06\%
+for weighted TF--IDF. The lead therefore widened by 7.24 points
+(95\% interval $[3.80,11.02]$, calculated before rounding). The ranking
+on these claims stayed the same.
 
 \section{Discussion}
 
-\subsection{Which part of the research gap does the evidence address?}
+\subsection{Finding a denial among relevant articles}
 
 The original Persian benchmark reports an aggregate article--claim
-score \cite[Table~6]{zarharan2019}. For a reviewer facing a new claim,
-two pieces of information are still needed. The first is whether the
-same classifier leads once related examples stay together. The fold
-comparison in Section~\ref{sec:robustness} answers that question for
-these data. The second is whether the classifier can distinguish two
-positions after a reviewer has selected relevant articles.
-Table~\ref{tab:matched} addresses that question while holding the claims
-fixed. ParsBERT scored higher on 43 claims and lower on eight, with 98
-ties. Its mean joint success of 23.95\% leaves substantial room for error.
-The study supplies an evaluation for this use case. Reliable detection
-of explicit opposition remains open because only 17 claims contain both
-agreement and disagreement.
+score \cite[Table~6]{zarharan2019}. In the library example, a reader
+has already found reports about the closure. The remaining task is to
+pick out the director's denial. The closest contrast in our data is
+Disagree--Discuss. Across the 77 claims with that contrast, ParsBERT
+got both labels right in an average of 24.11\% of pairs, compared with
+16.45\% for weighted TF--IDF (Table~\ref{tab:types}).
 
+The broader comparison of relevant articles also warrants caution.
+ParsBERT did better on 43 claims and worse on eight, but the two models
+tied on the other 98 (Table~\ref{tab:matched}). A tie includes cases
+where both missed every pair. Only 17 claims allowed us to compare
+an explicit endorsement with a denial. How well these classifiers
+recognize direct opposition remains an open question.
 
 \subsection{Choosing a split for the intended use}
 
@@ -1121,11 +1121,11 @@ for each claim, particularly explicit endorsements and denials. Annotators
 could mark the evidence span and identify whose position the passage
 expresses. This would help separate a quoted denial from the author's own
 assessment and test whether the relevant passage falls outside a model's
-input window. The current 17 claims with direct opposition provide an
-initial set of cases for designing those guidelines.
+input window. The 17 claims with direct opposition offer a starting point for
+testing whether annotators agree on whose view a passage expresses.
 
 \paragraph{Evaluate review strategies prospectively.}
-A subsequent experiment could compare full-document scoring with passage
+We propose comparing full-document scoring with passage
 selection and a two-stage approach that screens for relevance before
 classifying stance. Relevance errors should count in the final four-class
 evaluation. Thresholds and ensemble weights should be selected on inner
@@ -1137,63 +1137,55 @@ and future events.
 \clearpage
 \section{Conclusion}
 
-For someone reviewing a claim for the first time, the most telling figure
-in this study may be the number of stance records that had no link to
-training data under random splitting. There were just 63 out of 1,988.
-A model chosen on the strength of that evaluation would have been
-weighted TF--IDF logistic regression. Once we kept all articles about
-each claim together, we would have chosen ParsBERT.
+A random split gave us 1,988 test predictions for stance detection,
+but only 63 concerned claims absent from training. That distinction
+mattered for model selection. Weighted TF--IDF led on the random folds.
+When we kept each claim and its linked articles together, ParsBERT led
+on every fold.
 
-The reason for the change becomes clearer when we follow each model
-across the two evaluations. Weighted TF--IDF fell from 57.97 to 47.71
-macro-F1 points. ParsBERT moved only slightly, from 52.69 to 52.97.
-The decline also appeared when we trained a classifier on article bodies
-alone. Removing the claim field was therefore insufficient to remove the
-model's sensitivity to how we divided the collection.
+Most of the change came from weighted TF--IDF. Its macro-F1 fell by
+10.27 points, while ParsBERT gained just 0.28. The resulting shift of
+10.55 points in the margin between them persisted across a range of
+resampled test groups (95\% interval 6.41 to 14.52). Even the classifier
+that read only article bodies lost ground. A report can carry clues
+about a familiar story without repeating the claim verbatim. Our
+experiment cannot establish which clues the models used or how much
+they memorized.
 
-The news results give us a useful boundary for this finding. Only 8.04\%
-of news records shared a group with training examples under random
-splitting. Weighted TF--IDF led under both protocols, with 83.87 macro-F1
-points on random folds and 83.92 on grouped folds. Of its 58 additional
-correct decisions over ParsBERT on grouped data, 57 came from the
-difference in how many articles labeled false each model identified.
-For a team screening a similar collection, this relatively inexpensive
-classifier is a reasonable starting point. The 207 articles it flagged
-despite their true labels illustrate the cost of acting on its predictions
-without checking the evidence.
+In the news collection, only 8.04\% of test articles shared a group
+with training under random splitting. Weighted TF--IDF led under both
+protocols, with 83.87 macro-F1 points on random folds and 83.92 on
+grouped folds. It made 58 more correct decisions than ParsBERT on the
+grouped folds. Of that difference, 57 came from articles labeled false.
+The same classifier also flagged 207 articles labeled true. For a
+reviewer, those false alarms represent a substantial amount of reading
+even with the best-performing model.
 
-Combining the networks offered little help. Equal averaging never beat
-the strongest individual model in any task and split combination.
-On grouped stance data, the ensemble made just six fewer correct
-predictions than ParsBERT overall. Yet it identified only 23 of the
-136 endorsements, compared with 57 for ParsBERT. A team collecting
-examples of support for a claim would notice that difference immediately.
+The stance results show how easily a small difference in the total
+number of errors can conceal a much larger difference for one class.
+Averaging the two networks' predictions cost just six correct decisions
+compared with ParsBERT on grouped folds. Yet the ensemble recognized
+only 23 of 136 endorsements, compared with 57 for ParsBERT. A reviewer
+collecting statements in support of a claim would lose 34 correct
+identifications.
 
-The library example illustrates a problem that remains even after we
-hold out entire claims. A reviewer who has already found several articles
-on the closure needs to know which one carries the denial. In our broadest
-paired comparison, the most frequent distinction was between a discussion
-of the claim and an unrelated article. Weighted TF--IDF led on that
-comparison, correctly labeling both articles in 35.41\% of pairs on
-average across claims, against 33.46\% for ParsBERT.
+The most common contrast in the collection paired a discussion with
+an unrelated article. Across all 436 eligible claims, neither ParsBERT nor weighted TF--IDF
+had a clear advantage in labeling both articles correctly. When we
+restricted the comparison to 149 claims with contrasting relevant
+articles, ParsBERT already led before we excluded unrelated articles. Excluding
+unrelated articles widened its lead from 7.64 to 14.89 percentage
+points. Even then, ParsBERT got both labels right in only 23.95\% of
+pairs on average across claims.
 
-The interval for this broad comparison includes zero. A closer look at
-the 149 claims with contrasting relevant articles changes the interpretation.
-ParsBERT already led on those claims when all their pairs counted.
-Its lead widened from 7.64 to 14.89 points when we excluded unrelated
-articles. On the remaining pairs it scored 23.95\% against 9.06\% for
-weighted TF--IDF. The choice of claims matters as well as the choice
-of articles. Only 17 claims contained both endorsement and denial,
-so direct opposition deserves a larger independent test.
-
-For future evaluations of Persian stance detection, we recommend reporting
-how often test claims recur in training and how often a classifier gets
-both sides of a contrast right. Showing the label combinations alongside
-that score lets readers judge whether the test resembles their own work.
-A team searching a broad news archive needs to filter irrelevant articles.
-A team reading reports it has already selected needs to distinguish what
-each report says about the claim. Our results show why the same model
-need not be the best choice for both teams.
+For future Persian stance evaluations, we recommend reporting how many
+test claims occurred in training, which positions each claim covers
+and how often the model gets both positions right. These details matter
+for the reader in the opening example. Recognizing that a report concerns
+the library leaves the reader with the harder question of whether the
+director confirmed the closure or denied it. With only 17 claims that
+pair an endorsement with a denial, we still need more examples to
+answer that question reliably.
 
 \clearpage
 \begingroup
