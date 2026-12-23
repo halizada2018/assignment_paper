@@ -1,0 +1,9 @@
+comparison,components,estimate_pp,lower_95,upper_95
+random P-W,526,-5.28065,-8.92731,-1.61637
+grouped P-W,526,5.26584,2.16392,8.07372
+change in P-W,526,10.54649,6.40559,14.51559
+grouped ensemble-P,526,-4.94887,-7.63066,-2.21453
+all pairs P-W,430,-1.94598,-6.23211,2.33049
+relevant pairs P-W,148,14.88814,9.22777,20.72072
+matched all pairs P-W,148,7.64384,3.01332,12.31692
+matched change in P-W,148,7.2443,3.80088,11.02423

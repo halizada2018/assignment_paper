@@ -64,44 +64,57 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Aggregation and matched comparisons}{6}{subsection.4.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Joint success within a claim}{6}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:paired}{{4.4}{6}{Joint success within a claim}{subsection.4.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Reproducibility and checks}{6}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{7}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}RQ1. Does grouping change the model ranking?}{7}{subsection.5.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Five-fold performance in percent. Macro-F1 is reported as mean $\pm $ sample standard deviation. $\Delta $ is grouped minus random in percentage points, calculated before rounding. Other columns give means.}}{7}{table.2}\protected@file@percent }
-\newlabel{tab:main}{{2}{7}{Five-fold performance in percent. Macro-F1 is reported as mean $\pm $ sample standard deviation. $\Delta $ is grouped minus random in percentage points, calculated before rounding. Other columns give means}{table.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Outer-fold macro-F1 on a 0--1 scale. Overlapping circles can obscure individual folds. The same test rows were used across models within a protocol.}}{7}{figure.1}\protected@file@percent }
-\newlabel{fig:compare}{{1}{7}{Outer-fold macro-F1 on a 0--1 scale. Overlapping circles can obscure individual folds. The same test rows were used across models within a protocol}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Which records change under grouping?}{8}{subsection.5.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Matched out-of-fold decisions. The first three numeric columns indicate which protocols produced a correct prediction. Both wrong can include two different incorrect stance labels.}}{8}{table.3}\protected@file@percent }
-\newlabel{tab:transitions}{{3}{8}{Matched out-of-fold decisions. The first three numeric columns indicate which protocols produced a correct prediction. Both wrong can include two different incorrect stance labels}{table.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}News errors by label}{8}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Stance ablations and class weighting}{8}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}RQ2. Did averaging improve on the strongest individual model?}{8}{subsection.5.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Grouped stance precision and recall in percent, pooled across held-out predictions. Support counts articles.}}{9}{table.4}\protected@file@percent }
-\newlabel{tab:class}{{4}{9}{Grouped stance precision and recall in percent, pooled across held-out predictions. Support counts articles}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Where do the stance models disagree with the annotations?}{9}{subsection.5.6}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Grouped stance confusion counts. Rows give the reference class. Columns give predictions, with A for Agree, D for Disagree, T for Discuss and U for Unrelated. Bold entries are correct decisions.}}{9}{table.5}\protected@file@percent }
-\newlabel{tab:confusion}{{5}{9}{Grouped stance confusion counts. Rows give the reference class. Columns give predictions, with A for Agree, D for Disagree, T for Discuss and U for Unrelated. Bold entries are correct decisions}{table.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}RQ3. Can a classifier distinguish positions on one claim?}{9}{subsection.5.7}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Mean percentage of pairs with both predictions correct under grouping. The last column is exploratory. Pairs may share articles.}}{9}{table.6}\protected@file@percent }
-\newlabel{tab:pairs}{{6}{9}{Mean percentage of pairs with both predictions correct under grouping. The last column is exploratory. Pairs may share articles}{table.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Which contrasts account for the ranking?}{10}{subsection.5.8}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Joint success by stance combination in percent, averaged over eligible claims. Weighted denotes weighted TF--IDF and CNN denotes CNN--BiLSTM. Claims can occur in multiple rows. The final row combines all pairs where both articles are relevant.}}{10}{table.7}\protected@file@percent }
-\newlabel{tab:types}{{7}{10}{Joint success by stance combination in percent, averaged over eligible claims. Weighted denotes weighted TF--IDF and CNN denotes CNN--BiLSTM. Claims can occur in multiple rows. The final row combines all pairs where both articles are relevant}{table.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{10}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Choosing a split for the intended use}{10}{subsection.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Choosing a model for the review stage}{11}{subsection.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Demonstration and practical implications}{11}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{A missed denial.}{11}{section*.7}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Warm single-example latency in milliseconds on an Intel Core i7-1255U CPU. PyTorch used four threads.}}{11}{table.8}\protected@file@percent }
-\newlabel{tab:latency}{{8}{11}{Warm single-example latency in milliseconds on an Intel Core i7-1255U CPU. PyTorch used four threads}{table.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and responsible use}{11}{section.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Validity of the paired evaluation}{12}{subsection.8.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9}Future work}{12}{section.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Strengthen the grouping audit.}{12}{section*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Collect evidence for opposing positions.}{12}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Evaluate review strategies prospectively.}{12}{section*.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{13}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Matched claims and uncertainty}{6}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:resample}{{4.5}{6}{Matched claims and uncertainty}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Reproducibility and checks}{7}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Did the test claims themselves recur in training?}{7}{subsection.4.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Stance test records by route of exposure to the training set. Each record appears once per protocol. The categories are exclusive.}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:direct}{{2}{7}{Stance test records by route of exposure to the training set. Each record appears once per protocol. The categories are exclusive}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{8}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}RQ1. Does grouping change the model ranking?}{8}{subsection.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Five-fold performance in percent. Macro-F1 is reported as mean $\pm $ sample standard deviation. $\Delta $ is grouped minus random in percentage points, calculated before rounding. Other columns give means.}}{8}{table.3}\protected@file@percent }
+\newlabel{tab:main}{{3}{8}{Five-fold performance in percent. Macro-F1 is reported as mean $\pm $ sample standard deviation. $\Delta $ is grouped minus random in percentage points, calculated before rounding. Other columns give means}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Outer-fold macro-F1 on a 0--1 scale. Overlapping circles can obscure individual folds. The same test rows were used across models within a protocol.}}{8}{figure.1}\protected@file@percent }
+\newlabel{fig:compare}{{1}{8}{Outer-fold macro-F1 on a 0--1 scale. Overlapping circles can obscure individual folds. The same test rows were used across models within a protocol}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Which records change under grouping?}{9}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Matched out-of-fold decisions. The first three numeric columns indicate which protocols produced a correct prediction. Both wrong can include two different incorrect stance labels.}}{9}{table.4}\protected@file@percent }
+\newlabel{tab:transitions}{{4}{9}{Matched out-of-fold decisions. The first three numeric columns indicate which protocols produced a correct prediction. Both wrong can include two different incorrect stance labels}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}News errors by label}{9}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Stance ablations and class weighting}{9}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}RQ2. Did averaging improve on the strongest individual model?}{9}{subsection.5.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Grouped stance precision and recall in percent, pooled across held-out predictions. Support counts articles.}}{10}{table.5}\protected@file@percent }
+\newlabel{tab:class}{{5}{10}{Grouped stance precision and recall in percent, pooled across held-out predictions. Support counts articles}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Where do the stance models disagree with the annotations?}{10}{subsection.5.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Grouped stance confusion counts. Rows give the reference class. Columns give predictions, with A for Agree, D for Disagree, T for Discuss and U for Unrelated. Bold entries are correct decisions.}}{10}{table.6}\protected@file@percent }
+\newlabel{tab:confusion}{{6}{10}{Grouped stance confusion counts. Rows give the reference class. Columns give predictions, with A for Agree, D for Disagree, T for Discuss and U for Unrelated. Bold entries are correct decisions}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}RQ3. Can a classifier distinguish positions on one claim?}{10}{subsection.5.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Mean percentage of pairs with both predictions correct under grouping. The last column is exploratory. Pairs may share articles.}}{10}{table.7}\protected@file@percent }
+\newlabel{tab:pairs}{{7}{10}{Mean percentage of pairs with both predictions correct under grouping. The last column is exploratory. Pairs may share articles}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Which contrasts account for the ranking?}{11}{subsection.5.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Joint success by stance combination in percent, averaged over eligible claims. Weighted denotes weighted TF--IDF and CNN denotes CNN--BiLSTM. Claims can occur in multiple rows. The final row combines all pairs where both articles are relevant.}}{11}{table.8}\protected@file@percent }
+\newlabel{tab:types}{{8}{11}{Joint success by stance combination in percent, averaged over eligible claims. Weighted denotes weighted TF--IDF and CNN denotes CNN--BiLSTM. Claims can occur in multiple rows. The final row combines all pairs where both articles are relevant}{table.8}{}}
+\citation{zarharan2019}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}How consistent are the stance findings?}{12}{subsection.5.9}\protected@file@percent }
+\newlabel{sec:robustness}{{5.9}{12}{How consistent are the stance findings?}{subsection.5.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Stance comparisons on saved test predictions. Points to the right of zero favor ParsBERT. Bars show paired 95\% bootstrap intervals from Section~\ref {sec:resample}. The lower two rows of panel B use exactly the same claims.}}{12}{figure.2}\protected@file@percent }
+\newlabel{fig:uncertainty}{{2}{12}{Stance comparisons on saved test predictions. Points to the right of zero favor ParsBERT. Bars show paired 95\% bootstrap intervals from Section~\ref {sec:resample}. The lower two rows of panel B use exactly the same claims}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Joint success on grouped predictions. W denotes weighted TF--IDF and P denotes ParsBERT. The last three columns count claims. A tie can mean that neither model got a pair right.}}{12}{table.9}\protected@file@percent }
+\newlabel{tab:matched}{{9}{12}{Joint success on grouped predictions. W denotes weighted TF--IDF and P denotes ParsBERT. The last three columns count claims. A tie can mean that neither model got a pair right}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{12}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Which part of the research gap does the evidence address?}{12}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Choosing a split for the intended use}{13}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Choosing a model for the review stage}{13}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Demonstration and practical implications}{13}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A missed denial.}{13}{section*.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Warm single-example latency in milliseconds on an Intel Core i7-1255U CPU. PyTorch used four threads.}}{14}{table.10}\protected@file@percent }
+\newlabel{tab:latency}{{10}{14}{Warm single-example latency in milliseconds on an Intel Core i7-1255U CPU. PyTorch used four threads}{table.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations and responsible use}{14}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Validity of the paired evaluation}{14}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Future work}{14}{section.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Strengthen the grouping audit.}{14}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Collect evidence for opposing positions.}{14}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluate review strategies prospectively.}{14}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{15}{section.10}\protected@file@percent }
 \bibstyle{unsrt}
 \bibdata{references}
 \bibcite{survey}{1}
@@ -128,4 +141,4 @@
 \bibcite{contrast}{22}
 \bibcite{artifacts}{23}
 \bibcite{kaggle}{24}
-\gdef \@abspage@last{16}
+\gdef \@abspage@last{18}

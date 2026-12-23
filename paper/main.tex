@@ -66,15 +66,16 @@ logistic regression led both news evaluations, scoring 83.92 on grouped
 folds. On both tasks, the strongest individual model outperformed
 the average of the ParsBERT and CNN--BiLSTM class probabilities.
 
-We also examined articles that expressed different positions on the same
-held-out claim. Across 436 claims, weighted logistic regression correctly
-labeled both articles in 35.41\% of pairs on average, compared with
-33.46\% for ParsBERT. More than half of the pairs contrasted discussion
-with unrelated material. When we restricted this exploratory analysis to
-pairs in which both articles addressed the claim, ParsBERT led by
-23.95\% to 9.06\% across 149 claims. For reviewers who already have
-relevant articles in hand, this narrower comparison better describes
-the decisions they face.
+The leading stance model won all five folds under each respective
+protocol. The change in ParsBERT's margin over weighted TF--IDF was
+10.55 macro-F1 points (95\% component bootstrap interval 6.41 to 14.52,
+conditional on the saved predictions). We also tested whether each model
+correctly labeled two articles expressing different positions on the same
+claim. Across 436 claims, the difference in joint success was uncertain.
+On the 149 claims with contrasting relevant articles, ParsBERT led by
+7.64 points with all pairs included and by 14.89 points when both articles
+had to be relevant. This exploratory comparison shows why an evaluation
+should report which claims qualify as well as which articles enter the score.
 \end{abstract}
 
 \section{Introduction}
@@ -528,6 +529,36 @@ each potentially trained on other articles from that claim. A comparison
 of their predictions would conflate variation between fitted models with
 variation between articles.
 
+\subsection{Matched claims and uncertainty}
+\label{sec:resample}
+
+Removing pairs that contain an unrelated article can also remove a
+claim entirely. To distinguish these changes, we selected the claims
+with at least one different-label pair in which both articles were
+relevant. We calculated $S$ twice on these claims, first using all
+different-label pairs and then only the relevant pairs. We held the
+four-class predictions fixed. This analysis followed inspection of
+the original results and is exploratory.
+
+We estimated sensitivity to the mix of stance examples using a paired
+bootstrap. Each of 10,000 draws sampled as many connected components
+as were eligible, with replacement (NumPy generator seed 42). Each
+component carried all its rows and their original fold assignments
+under each protocol. We used the same multiplicities across models and
+protocols, recomputed class F1 within each fold and averaged classes
+and folds. We assigned zero F1 if both actual and predicted counts were
+zero. This preserves the metric without treating fold numbers as matched
+across protocols.
+
+For joint success we sampled components containing eligible claims,
+retaining every eligible claim within each sampled component. We averaged
+claims equally, counting repeated components with their sampled multiplicity.
+The matched comparison used identical draws for both pair definitions.
+We report the 2.5th and 97.5th percentiles of paired differences.
+These intervals describe test composition conditional on the fitted models.
+They omit variation from retraining and other split seeds and do not
+adjust for selecting comparisons after inspecting results.
+
 \subsection{Reproducibility and checks}
 
 We recorded checksums for the cleaned inputs, component maps and four
@@ -544,6 +575,42 @@ revision and record validation histories, class order and selected epochs.
 They also export fold scores, class-level precision and recall, confusion
 matrices and the paired-article analysis. A class with no predicted examples
 receives zero precision by convention.
+
+\subsection{Did the test claims themselves recur in training?}
+
+The component definition allows articles about different claims to
+be linked through a shared body. That raises a question about the
+96.83\% exposure rate. How often did the claim itself recur? We checked
+the normalized claim keys directly against the saved training rows
+for each outer test fold, without using the article links.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Stance test records by route of exposure to the training set.
+Each record appears once per protocol. The categories are exclusive.}
+\label{tab:direct}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Split & Same claim in training & Other component link only & Neither\\
+\midrule
+Random & 1,925 & 0 & 63\\
+Grouped & 0 & 0 & 1,988\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every exposed random test record had a direct claim match
+(Table~\ref{tab:direct}). The exposure rate therefore holds even under
+the narrower definition. This check does not depend on the similarity
+threshold used to link article bodies. It establishes that the grouped
+test removed exact normalized claim reuse. It cannot rule out paraphrases
+or determine whether a classifier relied on a familiar claim.
+
+We report this check separately from model performance because a shared
+claim can carry conflicting positions. An article that denies a claim
+and another that endorses it have the same claim key and different
+answers. The next comparison asks whether the model choice changes
+when we withhold both articles together.
 
 \clearpage
 \section{Results}
@@ -840,7 +907,70 @@ quarter of relevant contrasts on average. Restriction changes the eligible
 claims as well as the labels, so this comparison describes a different
 review task rather than an improvement in the trained model.
 
+\clearpage
+\subsection{How consistent are the stance findings?}
+\label{sec:robustness}
+
+Weighted TF--IDF beat ParsBERT on each random fold, by 0.31 to 11.60
+macro-F1 points. ParsBERT won each grouped fold, by 2.28 to 6.91 points.
+The change in its mean margin was $+10.55$ points (95\% interval
+$[6.41,14.52]$, 526 components). Figure~\ref{fig:uncertainty} shows
+both comparisons. On grouped folds the ensemble trailed ParsBERT by
+4.95 points, with an ensemble-minus-ParsBERT interval of $[-7.63,-2.21]$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{../results/figures/stance_uncertainty.png}
+\caption{Stance comparisons on saved test predictions. Points to the
+right of zero favor ParsBERT. Bars show paired 95\% bootstrap intervals
+from Section~\ref{sec:resample}. The lower two rows of panel B use
+exactly the same claims.}
+\label{fig:uncertainty}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Joint success on grouped predictions. W denotes weighted TF--IDF
+and P denotes ParsBERT. The last three columns count claims. A tie can
+mean that neither model got a pair right.}
+\label{tab:matched}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Pairs included & Claims & Pairs & W score & P score & W wins & P wins & Ties\\
+\midrule
+All &436&1697&35.41\%&33.46\%&111&109&216\\
+All, matched claims &149&846&18.44\%&26.09\%&29&48&72\\
+Relevant, matched claims &149&421&9.06\%&23.95\%&8&43&98\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across 436 claims (430 components), the interval includes zero.
+The small numerical lead for weighted TF--IDF is therefore inconclusive.
+On the matched 149 claims (148 components), ParsBERT already led before
+we excluded any unrelated articles. Removing 425 pairs widened its lead
+by 7.24 points (95\% interval $[3.80,11.02]$, calculated before rounding).
+Both models scored lower under the restriction. Weighted TF--IDF declined
+more. Filtering alone did not reverse the ranking on these same claims.
+
 \section{Discussion}
+
+\subsection{Which part of the research gap does the evidence address?}
+
+The original Persian benchmark reports an aggregate article--claim
+score \cite[Table~6]{zarharan2019}. For a reviewer facing a new claim,
+two pieces of information are still needed. The first is whether the
+same classifier leads once related examples stay together. The fold
+comparison in Section~\ref{sec:robustness} answers that question for
+these data. The second is whether the classifier can distinguish two
+positions after a reviewer has selected relevant articles.
+Table~\ref{tab:matched} addresses that question while holding the claims
+fixed. ParsBERT scored higher on 43 claims and lower on eight, with 98
+ties. Its mean joint success of 23.95\% leaves substantial room for error.
+The study supplies an evaluation for this use case. Reliable detection
+of explicit opposition remains open because only 17 claims contain both
+agreement and disagreement.
+
 
 \subsection{Choosing a split for the intended use}
 
@@ -1047,13 +1177,14 @@ of the claim and an unrelated article. Weighted TF--IDF led on that
 comparison, correctly labeling both articles in 35.41\% of pairs on
 average across claims, against 33.46\% for ParsBERT.
 
-When we considered only pairs in which both articles addressed the claim,
-ParsBERT led by 23.95\% to 9.06\%. Even the higher figure amounts to
-success on fewer than one pair in four on average. The narrower comparison
-also draws on a different mix of claims. Only 17 had articles expressing
-both direct agreement and disagreement. We would want more independently
-reviewed examples of those opposing positions before drawing a firm
-conclusion about how well either model recognizes a denial.
+The interval for this broad comparison includes zero. A closer look at
+the 149 claims with contrasting relevant articles changes the interpretation.
+ParsBERT already led on those claims when all their pairs counted.
+Its lead widened from 7.64 to 14.89 points when we excluded unrelated
+articles. On the remaining pairs it scored 23.95\% against 9.06\% for
+weighted TF--IDF. The choice of claims matters as well as the choice
+of articles. Only 17 claims contained both endorsement and denial,
+so direct opposition deserves a larger independent test.
 
 For future evaluations of Persian stance detection, we recommend reporting
 how often test claims recur in training and how often a classifier gets
